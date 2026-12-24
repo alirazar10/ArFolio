@@ -1,21 +1,20 @@
 export default function Footer(): React.ReactElement {
   return (
-    <footer className="text-center text-primary-100 p-5 space-y-2">
-      <p className="text-center text-primary-100 font-bold text-base leading-6">
-        Find Source code:{" "}
-        <a
-          href="https://github.com/alirazar10/ArFolio"
-          target="_blank"
-          rel="noreferrer"
-          className="text-accent-500 font-bold"
-        >
-          ArFolio
-        </a>{" "}
-      </p>
-      <p className="text-center text-primary-300 font-mono text-xs tracking-wide">
-        Made with ☕ and <span> &#x2764;&#xFE0F; </span> by Ali Reza &copy;{" "}
-        {new Date().getFullYear()}
-      </p>
+    <footer className="on-field bg-field-deep text-on-field-muted">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-7 text-base">
+        <p>&copy; {new Date().getFullYear()} Ali Reza Rezayee</p>
+        <p className="flex gap-6">
+          <a
+            href="https://github.com/alirazar10/ArFolio"
+            className="underline underline-offset-4 hover:text-on-field"
+          >
+            Source code
+          </a>
+          <a href="#top" className="underline underline-offset-4 hover:text-on-field">
+            Back to top
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }

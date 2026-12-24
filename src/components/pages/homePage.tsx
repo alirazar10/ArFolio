@@ -1,80 +1,69 @@
-"use client";
-
-import { HERO } from "@/content";
-import { heroImage } from "@/configs/cloudinary";
-import { motion } from "motion/react";
-import { Link } from "react-scroll";
-import { generateImageUrl } from "../libs/imageCreator";
 import Image from "next/image";
-import { fadeUp, stagger } from "@/configs/motion";
+import Link from "next/link";
+import { ABOUT, HERO } from "@/content";
 
 export default function HomePage(): React.ReactElement {
   return (
-    <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-10 items-center min-h-screen py-10">
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={stagger(0.12, 0.1)}
-        className="lg:col-span-3 order-2 lg:order-1"
-      >
-        <motion.p
-          variants={fadeUp}
-          className="font-mono text-accent-500 text-sm tracking-widest uppercase mb-4"
-        >
-          {HERO.greeting}
-        </motion.p>
-        <motion.h1
-          variants={fadeUp}
-          className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-50 leading-[1.05] mb-4"
-        >
-          {HERO.name}.
-        </motion.h1>
-        <motion.h2
-          variants={fadeUp}
-          className="font-display text-xl md:text-2xl lg:text-3xl font-medium text-primary-200 mb-6"
-        >
-          {HERO.tagLine}
-        </motion.h2>
-        <motion.p
-          variants={fadeUp}
-          className="text-primary-300 text-sm lg:text-base leading-6 lg:leading-7 max-w-xl mb-8"
-        >
-          {HERO.description}
-        </motion.p>
-        <motion.div variants={fadeUp}>
-          <Link
-            className="inline-block px-8 py-3 font-mono text-sm tracking-widest uppercase border border-accent-500 text-accent-500 hover:bg-accent-500 hover:text-primary-900 rounded-md transition-all duration-300 ease-out transform hover:scale-105 cursor-pointer"
-            href={"#contact"}
-            to={"contact"}
-            spy={true}
-            smooth={true}
-            offset={-80}
-            duration={500}
-            aria-label="Contact me link"
-          >
-            Contact Me
-          </Link>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: [0.645, 0.045, 0.355, 1], delay: 0.2 }}
-        className="lg:col-span-2 order-1 lg:order-2 mx-auto lg:mx-0 w-[70vw] max-w-sm lg:w-full"
-      >
-        <div className="relative aspect-square rounded-2xl overflow-hidden border border-secondary-600 shadow-primary-lg">
-          <div className="absolute inset-0 bg-linear-to-t from-primary-500/60 via-transparent to-transparent z-10" />
-          <Image
-            src={generateImageUrl(heroImage.imagePublicId)}
-            width={640}
-            height={640}
-            className="object-cover object-center h-full w-full"
-            alt="Portrait of Ali Reza"
-            priority={true}
-          />
+    <section id="home" className="on-field overflow-hidden bg-field text-on-field">
+      <div className="shell grid items-center gap-14 pb-20 pt-12 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-16">
+        <div>
+          <h1 className="text-[clamp(2.5rem,1.4rem+4.4vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.035em]">
+            {HERO.headline}
+          </h1>
+          <p className="mt-7 max-w-xl text-lg text-on-field-muted md:text-xl">
+            {HERO.description}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a
+              href="#work"
+              className="rounded-lg bg-pyrite px-6 py-3 font-semibold text-[#131a3a] transition-colors hover:bg-[#ffd772]"
+            >
+              See my work
+            </a>
+            <a
+              href="#contact"
+              className="py-3 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"
+            >
+              Contact me
+            </a>
+            <a
+              href={ABOUT.resumeHref}
+              className="py-3 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2"
+            >
+              Resume (PDF)
+            </a>
+          </div>
         </div>
-      </motion.div>
-    </div>
+
+        {/* YAR overlaps the empty lower corner of the FundEvolve panel. */}
+        <div className="relative pb-24 sm:pb-36">
+          <Link href="/work/fundevolve" className="group block">
+            <Image
+              src="/work/fundevolve-demo-spending.webp"
+              alt="FundEvolve: $4,369.15 of spending divided into four types, with a ring chart"
+              width={1484}
+              height={1034}
+              preload
+              sizes="(min-width: 992px) 540px, 100vw"
+              className="w-full rounded-xl shadow-[0_24px_60px_rgb(8_14_50/0.45)] transition-transform duration-300 group-hover:-translate-y-1"
+            />
+          </Link>
+          <Link href="/work/yar" className="group absolute bottom-0 right-3 w-[36%] max-w-56 sm:right-6">
+            <Image
+              src="/work/yar-practice-question.webp"
+              alt="YAR: a solved maths practice question with the working explained"
+              width={720}
+              height={1013}
+              preload
+              sizes="224px"
+              className="rounded-xl shadow-[0_24px_60px_rgb(8_14_50/0.55)] transition-transform duration-300 group-hover:-translate-y-1"
+            />
+          </Link>
+          <p className="absolute bottom-0 left-0 w-[55%] text-base text-on-field-muted">
+            FundEvolve (sample data) and YAR. I lead engineering on both.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }

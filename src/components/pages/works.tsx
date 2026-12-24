@@ -1,125 +1,103 @@
-"use client";
-import { projects } from "@/content";
-import { useState } from "react";
-import { motion } from "motion/react";
-import { IoLogoGithub, IoLogoGooglePlaystore, IoArrowForward } from "react-icons/io5";
-import Reveal from "../libs/reveal";
-import { fadeUp } from "@/configs/motion";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  CASE_STUDIES,
+  GITHUB_PROJECTS,
+  OTHER_PROJECTS,
+  type CaseStudy,
+} from "@/content";
 
-const COL_LIMIT = 3;
-export default function Works(): React.ReactElement {
-  const [displayedProjects, setDisplayedProjects] = useState(
-    projects.slice(0, COL_LIMIT)
-  );
-
-  const loadMore = () => {
-    const currentLength = displayedProjects.length;
-    const nextProjects = projects.slice(currentLength, currentLength + COL_LIMIT);
-    setDisplayedProjects([...displayedProjects, ...nextProjects]);
-  };
-
-  const showLess = () => {
-    setDisplayedProjects(projects.slice(0, COL_LIMIT));
-  };
-
+function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement {
+  const { featured } = project;
   return (
-    <div className="h-full flex flex-col justify-start items-start w-full">
-      <Reveal>
-        <p className="font-mono text-accent-500 text-xs tracking-widest uppercase mb-3">
-          Projects
-        </p>
-        <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-primary-50 mb-8">
-          Work Showcase
-        </h2>
-      </Reveal>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
-        {displayedProjects.map((item, index) => (
-          <motion.div
-            key={item.title}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{
-              duration: 0.4,
-              delay: (index % COL_LIMIT) * 0.1,
-              ease: [0.645, 0.045, 0.355, 1],
-            }}
-            className="group flex flex-col bg-secondary-500 p-5 pt-6 border border-secondary-700 hover:border-accent-500/50 shadow-primary rounded-lg translate-y-0 hover:-translate-y-1.5 transition-all duration-300"
+    <article
+      className={`group relative ${
+        featured ? "grid items-center gap-8 md:col-span-2 lg:col-span-3 lg:grid-cols-[1.6fr_1fr] lg:gap-12" : ""
+      }`}
+    >
+      <div className="overflow-hidden rounded-xl border border-line">
+        <Image
+          src={project.image}
+          alt={project.image_alt}
+          width={1440}
+          height={900}
+          sizes={
+            featured
+              ? "(min-width: 992px) 660px, 100vw"
+              : "(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw"
+          }
+          className="w-full transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      </div>
+      <div className={featured ? "" : "mt-6"}>
+        <h3
+          className={`flex flex-wrap items-baseline gap-x-3 font-semibold tracking-tight ${
+            featured ? "text-3xl lg:text-4xl" : "text-2xl"
+          }`}
+        >
+          <Link
+            href={`/work/${project.slug}`}
+            className="after:absolute after:inset-0 group-hover:text-action"
           >
-            <h3 className="font-display text-xl font-bold text-primary-100 group-hover:text-accent-500 transition-colors duration-300 mb-1">
-              {item.title}
-            </h3>
-            <p className="font-mono text-[11px] text-primary-400 mb-3">{item.date}</p>
-            <div className="h-full flex flex-col justify-between">
-              <p className="text-primary-300 text-sm lg:text-base leading-6">
-                {item.description}
-              </p>
-              <div className="flex gap-2 flex-wrap mt-4">
-                {item.technologies.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="font-mono text-[10px] px-2.5 py-1 rounded-full border border-secondary-600 text-primary-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="flex justify-end items-center mt-4 gap-3">
-              {item.website_link && (
-                <a
-                  href={item.website_link}
-                  aria-label="Website link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoArrowForward className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-              {item.github_link && (
-                <a
-                  href={item.github_link}
-                  aria-label="GitHub link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoLogoGithub className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-              {item.playstore_link && (
-                <a
-                  href={item.playstore_link}
-                  aria-label="Playstore link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoLogoGooglePlaystore className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-            </div>
-          </motion.div>
+            {project.title}
+          </Link>
+          {project.native_title && (
+            <span lang="fa-AF" dir="rtl" className="text-[0.75em] font-normal text-muted">
+              {project.native_title}
+            </span>
+          )}
+        </h3>
+        <p className="mt-3">{project.description}</p>
+        <p className="mt-3 text-base text-muted">{project.technologies.join(", ")}</p>
+        <p className="mt-4 font-semibold text-action" aria-hidden>
+          Read the case study
+        </p>
+      </div>
+    </article>
+  );
+}
+
+export default function Works(): React.ReactElement {
+  return (
+    <>
+      <h2 className="section-title">Work</h2>
+      <div className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        {CASE_STUDIES.map((project) => (
+          <CaseStudyCard key={project.slug} project={project} />
         ))}
       </div>
-      <div className="text-center w-full mt-8">
-        {displayedProjects.length < projects.length ? (
-          <button
-            className="font-mono text-xs tracking-widest uppercase text-primary-100 px-6 py-2 rounded-lg border border-primary-50 hover:border-accent-500 hover:text-accent-500 transition-all duration-300"
-            onClick={loadMore}
+
+      <h3 className="mt-24 text-2xl font-semibold tracking-tight">Smaller and earlier projects</h3>
+      <ul className="mt-6 border-t border-line">
+        {OTHER_PROJECTS.map((project) => (
+          <li
+            key={project.title}
+            className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[7rem_15rem_1fr]"
           >
-            Load More
-          </button>
-        ) : (
-          <button
-            className="font-mono text-xs tracking-widest uppercase text-primary-100 px-6 py-2 rounded-lg border border-primary-50 hover:border-accent-500 hover:text-accent-500 transition-all duration-300"
-            onClick={showLess}
-          >
-            Show Less
-          </button>
-        )}
-      </div>
-    </div>
+            <span className="text-muted tabular-nums">{project.date}</span>
+            <span className="font-semibold">{project.title}</span>
+            <span>
+              {project.description}
+              {project.technologies.length > 0 && (
+                <span className="block text-base text-muted">
+                  {project.technologies.join(", ")}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6">
+        <span className="text-muted">Also on GitHub: </span>
+        {GITHUB_PROJECTS.map((project, index) => (
+          <span key={project.title}>
+            {index > 0 && ", "}
+            <a href={project.github_link ?? undefined} className="text-link">
+              {project.title}
+            </a>
+          </span>
+        ))}
+      </p>
+    </>
   );
 }

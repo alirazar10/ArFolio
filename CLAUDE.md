@@ -4,42 +4,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-ArFolio is a single-page personal portfolio site (Ali Reza Rezayee) built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4. There is no backend/database — content is static/hardcoded, contact form goes through Formspree, and images are served via Cloudinary.
+ArFolio is the portfolio site of Ali Reza Rezayee (imali.dev): Next.js 16 (App Router), React 19, TypeScript 7, Tailwind CSS v4. No database. Content is typed JSON, the contact form sends email through Resend, and the portrait is served by Cloudinary.
 
 ## Commands
 
 ```bash
-npm run dev      # Start dev server at http://localhost:3000
-npm run build    # Production build
-npm start        # Serve the production build
-npm run lint     # ESLint (extends next/core-web-vitals)
+npm run dev        # Dev server at http://localhost:3000
+npm run build      # Production build
+npm start          # Serve the production build
+npm run lint       # ESLint (flat config)
+npm run typecheck  # TypeScript 7
 ```
 
-There is no test suite configured in this repo (no test script, no test framework installed).
+There is no test suite.
 
-Environment variables are loaded from `.env.local` (copy `.env.example`); key vars: `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`/`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_HOTJAR_ID`, `FORMSPREE_FORM_ID`.
+Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`, `RESEND_API_KEY`, `NEXT_PUBLIC_HOTJAR_ID`. Anything prefixed `NEXT_PUBLIC_` can reach the browser, so never use that prefix for a secret.
 
 ## Architecture
 
-**Single page, section-based.** `src/app/page.tsx` is the entire site: it dynamically imports (`next/dynamic` + `Suspense`) five section components — Hero, About, Experience, Works, Contact — each wrapped in its own `<section id="...">`. Navigation (`src/components/layouts/sidebar.tsx`) uses `react-scroll` to smooth-scroll/spy between these section ids, so section `id` values, `MENU_ITEM.value` in `src/content/constants.tsx`, and the `section` elements in `page.tsx` must stay in sync.
+**Pages.** `src/app/page.tsx` composes the homepage sections (Hero, Work, Experience, About, Contact). `src/app/work/[slug]/page.tsx` renders a case study for each project that has a `slug`. Section `id`s in `page.tsx` must match `value` in `src/content/data/nav.json`; the navbar highlights whichever `main > section[id]` is mid-screen.
 
-**Directory roles:**
-- `src/app/` — Next.js App Router root: `layout.tsx` (root HTML shell, `metadata` export, Google Analytics/Optimize/Hotjar `<Script>` tags), `page.tsx` (section composition), `globals.css` (Tailwind v4 `@theme` tokens — colors, shadows, breakpoints — plus scrollbar styling).
-- `src/components/layouts/` — page chrome: `layout.tsx` composes `Header` + `Sidebar` + `main` + `Footer` + `BackToTop`.
-- `src/components/pages/` — one component per homepage section (`homePage.tsx` = Hero, `about.tsx`, `experience.tsx`, `works.tsx`, `contact.tsx`), re-exported through `src/components/pages/index.ts` for the dynamic imports in `page.tsx`.
-- `src/components/libs/` — shared building blocks (`accordion.tsx`, `skills.tsx`, `scrollRevealWrapper.tsx`, `backToTop.tsx`, `performance.tsx`, `transitions.tsx`, `socialMediaMetaTags.tsx`, `imageCreator.ts`), re-exported through `src/components/libs/index.ts`.
-- `src/content/` — all editable copy/data as typed constants: `constants.tsx` (`MENU_ITEM`, `SOCIAL_LINKS`, `skills`, `EXPERIENCE`, `projects`), `hero-content.ts`, `metaTag.ts` (`META_TAGS` — per-network OG/Twitter copy).
-- `src/configs/` — third-party config: `clConfig.ts` (Cloudinary instance), `srConfig.ts` (ScrollReveal defaults).
-- `src/utils/` — `cloudinary.ts` (image public IDs + a second Cloudinary instance), `gAnalytics.ts`, `scrollReveal.ts` (currently unused/commented out — ScrollReveal is invoked directly from `scrollRevealWrapper.tsx` instead).
+**Content.** All copy lives in `src/content/data/*.json`, typed and exported by `src/content/index.ts`. A project becomes a case study when it has `slug`, `image`, `image_alt` and `role`; `featured: true` shows it large at the top of Work. Without those fields it appears in the "Smaller and earlier projects" list. If it also has a `github_link`, only its name is shown there, as a link. `image_caption` appears under the case study's main image. The page, sitemap entry and share image follow automatically. Screenshots are 1440x900 WebP files in `public/work/`.
 
-**SEO/meta tags live in two places that must be kept consistent:** `src/app/layout.tsx` sets the Next.js `metadata` export (title, OG, Twitter, icons, `metadataBase`), while `src/components/libs/socialMediaMetaTags.tsx` (rendered as `<MetaTags />` in the `<body>`, not `<head>`, to avoid hydration mismatches) injects JSON-LD structured data (`schema.org/Person`). Both read shared copy from `src/content/metaTag.ts`. `src/app/head.tsx` is intentionally a no-op — all `<head>` content is meant to go through the `metadata` export instead.
+**Case study sections.** A section can carry an `image` or `demo: "bill-splitter"`. The splitter (`src/components/libs/billSplitter.tsx`) uses `src/utils/allocate.ts`, largest-remainder allocation in integer minor units; its shares must always sum to the bill exactly.
 
-**Images** are served via Cloudinary rather than static files: `generateImageUrl()` in `src/components/libs/imageCreator.ts` builds URLs from public IDs defined in `src/utils/cloudinary.ts`, using the `cld` instance from `src/configs/clConfig.ts`. `next.config.js` allow-lists `res.cloudinary.com` for `next/image` and enables AVIF/WebP.
+**Replacing an image.** Give the new file a new name. `next/image` caches by URL, so reusing a name can keep serving the old picture.
 
-**Animation** comes from two independent systems: ScrollReveal (`src/components/libs/scrollRevealWrapper.tsx`, dynamically imported client-side, configured via `srConfig()`) for on-scroll reveal effects, and `react-transition-group` (`src/components/libs/transitions.tsx` — `Fade`/`FadeUp`/`FadeDown`, styles in `src/styles/transitionStyle.css`) for mount/unmount transitions.
+**Metadata.** `src/app/layout.tsx` sets defaults, `socialMediaMetaTags.tsx` adds JSON-LD, and the `opengraph-image.tsx` files draw share images through `src/components/libs/socialImage.tsx`. All read from `src/content`.
 
-**Styling** uses Tailwind v4's CSS-based config (`@theme` block in `globals.css`) rather than a `tailwind.config.js` — color tokens (`primary`, `secondary`, `accent`, `dark-accent`, each with 50–900 shades) and the `lg` breakpoint (992px) are defined there directly.
+**Contact form.** `src/app/api/contact/route.ts` validates, drops honeypot submissions (`website` field) and sends through Resend. A valid POST sends a real email, so mock it when testing.
 
-**Path alias:** `@/*` maps to `src/*` (see `tsconfig.json`).
+**Analytics.** `src/components/libs/performance.tsx` loads Google Analytics and Hotjar in production builds only.
 
-**React Compiler** is enabled (`next.config.js` `reactCompiler: true`, `babel-plugin-react-compiler` devDependency) — avoid manual `useMemo`/`useCallback` micro-optimizations that fight the compiler.
+## Styling
+
+- Tokens are in `src/app/globals.css`. `page`, `surface`, `ink`, `muted`, `line`, `action` switch with the system theme through `light-dark()`. `field`, `on-field` and `pyrite` are for the solid blue areas and don't change; put `on-field` on their container so focus rings stay visible.
+- Readex Pro (`font-display`) covers Latin and Arabic script. Mark Dari and Pashto text with `lang` so letter-spacing is reset; it breaks joined letters.
+- Keep breakpoints in rem. Mixing units makes Tailwind sort them wrongly.
+
+## Gotchas
+
+- typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`.
+- React Compiler is on; skip manual `useMemo`/`useCallback`.
+- `@/*` maps to `src/*`.
