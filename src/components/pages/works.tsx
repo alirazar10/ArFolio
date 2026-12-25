@@ -76,11 +76,11 @@ export default function Works(): React.ReactElement {
 
       <div className="shell pb-20 pt-16 lg:pb-24">
         <h3 className="text-3xl">Smaller and earlier projects</h3>
-        <ul className="mt-6 border-t border-line">
+        <ul className="mt-6">
           {OTHER_PROJECTS.map((project) => (
             <li
               key={project.title}
-              className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[7rem_15rem_1fr]"
+              className="grid gap-x-8 gap-y-1 threaded pb-5 pt-7 md:grid-cols-[7rem_15rem_1fr]"
             >
               <span className="text-muted tabular-nums">{project.date}</span>
               <span className="font-semibold">{project.title}</span>
@@ -95,6 +95,7 @@ export default function Works(): React.ReactElement {
             </li>
           ))}
         </ul>
+        <div className="thread" aria-hidden />
         <p className="mt-6">
           <span className="text-muted">Also on GitHub: </span>
           {GITHUB_PROJECTS.map((project, index) => (

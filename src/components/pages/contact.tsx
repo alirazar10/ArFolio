@@ -114,7 +114,7 @@ export default function Contact(): React.ReactElement {
         </button>
         <div aria-live="polite">
           {status === "error" && (
-            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 border-l-4 border-saffron pl-4">{errorMessage}</p>
+            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 gold-frame p-4">{errorMessage}</p>
           )}
         </div>
       </form>

@@ -8,9 +8,11 @@
 :root {
   --cord-width: 6px;
   --cord-repeat: 12px;
+  --thread-width: 6px;
   @media (width >= 48rem) {
     --cord-width: 10px;
     --cord-repeat: 20px;
+    --thread-width: 8px;
   }
   /* Faint knots, so plain areas still look like wool. */
   --wool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0l3 1.7V6L0 4.3z' fill='%23fff' fill-opacity='.05'/%3E%3Cpath d='M6 0L3 1.7V6l3-1.7z' fill='%23000' fill-opacity='.08'/%3E%3C/svg%3E");
@@ -261,6 +263,23 @@
     inset: 0 calc(var(--cord-width) * -1) 0 auto;
     width: var(--cord-width);
     background-repeat: no-repeat round;
+  }
+}
+
+/* A quiet cord in the ground's own colour, for rules inside a section. */
+@utility thread {
+  height: var(--thread-width);
+  background: var(--thread) 0 0 / calc(var(--thread-width) * 2) calc(var(--thread-width) * 2) round no-repeat var(--line);
+}
+
+/* The same cord along the top of an element. */
+@utility threaded {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    @apply thread;
   }
 }
 

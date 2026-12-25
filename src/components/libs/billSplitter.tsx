@@ -72,7 +72,7 @@ export default function BillSplitter(): React.ReactElement {
         ))}
       </div>
 
-      <div className="mt-4 border-t-2 border-ink pt-3">
+      <div className="mt-4 threaded pt-5">
         <p className="flex items-baseline justify-between gap-3">
           <span className="font-semibold">Total collected</span>
           <span className="text-xl font-bold tabular-nums">
