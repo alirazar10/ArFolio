@@ -18,7 +18,7 @@ npm run typecheck  # TypeScript 7
 
 There is no test suite.
 
-Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`, `RESEND_API_KEY`, `NEXT_PUBLIC_HOTJAR_ID`. Anything prefixed `NEXT_PUBLIC_` can reach the browser, so never use that prefix for a secret.
+Environment variables are listed in `.env.example`: `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`, `RESEND_API_KEY`, `NEXT_PUBLIC_HOTJAR_ID`. Anything prefixed `NEXT_PUBLIC_` can reach the browser, so never use that prefix for a secret.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEX
 
 **Replacing an image.** Give the new file a new name. `next/image` caches by URL, so reusing a name can keep serving the old picture.
 
-**Metadata.** `src/app/layout.tsx` sets defaults, `socialMediaMetaTags.tsx` adds JSON-LD, and the `opengraph-image.tsx` files draw share images through `src/components/libs/socialImage.tsx`. All read from `src/content`.
+**Metadata.** `src/app/layout.tsx` sets defaults, `socialMediaMetaTags.tsx` adds JSON-LD, and the `opengraph-image.tsx` files draw share images through `src/components/libs/socialImage.tsx`. All read from `src/content`. The site’s address is `url` in `meta.json`, and the sitemap, `robots.txt` and canonical links use it on every deployment. `next.config.js` keeps dev.imali.dev out of search results.
 
 **Contact form.** `src/app/api/contact/route.ts` validates, drops honeypot submissions (`website` field) and sends through Resend. A valid POST sends a real email, so mock it when testing.
 
@@ -54,5 +54,6 @@ The site is one long Afghan rug: one woven border frames the page, each section 
 
 - To test on a real phone, open `http://<this computer's 192.168.x.x address>:<port>`. `allowedDevOrigins` in `next.config.js` allows it; without that, the dev server refuses to send scripts and nothing animates.
 - typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`. For the same reason, `overrides` in `package.json` lets `eslint-config-next` install beside TypeScript 7.
+- `tsconfig.typecheck.json` leaves `.next` out, because the route types from `next dev` and `next build` clash when read together. `next build` still checks them.
 - React Compiler is on; skip manual `useMemo`/`useCallback`.
 - `@/*` maps to `src/*`.
