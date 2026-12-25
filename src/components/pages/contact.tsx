@@ -68,7 +68,7 @@ export default function Contact(): React.ReactElement {
       </div>
 
       {status === "succeeded" ? (
-        <div ref={confirmation} tabIndex={-1} className="self-start scroll-mt-28 rounded-xl border-4 border-saffron p-8">
+        <div ref={confirmation} tabIndex={-1} className="self-start scroll-mt-28 gold-frame p-8">
           <h3 className="text-4xl">Message sent</h3>
           <p className="mt-3 text-muted">
             Thank you. I&rsquo;ll reply to the email address you gave.

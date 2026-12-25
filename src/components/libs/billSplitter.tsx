@@ -26,7 +26,7 @@ export default function BillSplitter(): React.ReactElement {
     setUsage((current) => current.map((kwh, i) => (i === index ? value : kwh)));
 
   return (
-    <div className="rounded-2xl border-4 border-line bg-surface p-5 text-ink sm:p-7">
+    <div className="gold-frame bg-surface p-5 text-ink sm:p-7">
       <h3 className="text-2xl">
         Split a {formatAfn(BILL)} AFN electricity bill
       </h3>

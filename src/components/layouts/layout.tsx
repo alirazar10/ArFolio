@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { BORDER, FRINGE, GUARD, HOOKS } from "@/utils/weave";
+import { BORDER, CORD, FRINGE, GOLD, GUARD, HOOKS } from "@/utils/weave";
 import Footer from "./footer";
 import Navbar from "./navbar";
 
@@ -10,6 +10,8 @@ interface LayoutProps {
 const TILES = {
   "--border": BORDER,
   "--guard": GUARD,
+  "--cord": CORD,
+  "--gold": GOLD,
   "--hooks": HOOKS,
 } as CSSProperties;
 

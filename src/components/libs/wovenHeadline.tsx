@@ -76,8 +76,14 @@ function heroRug(section: HTMLElement, knot: number): Grid {
   const taken = [...section.querySelectorAll<HTMLElement>("[data-word], [data-quiet]")].map(
     (item) => {
       const { left, right, top, bottom, height } = item.getBoundingClientRect();
-      // The rule under a total hangs a little below its words.
-      return { left, right, top, height, bottom: bottom + (item.dataset.total ? 6 * knot : 0) };
+      // A word's box is taller than its letters, so motifs may tuck under it, but
+      // running text gets clear space. The rule under a total hangs below its words.
+      return {
+        left,
+        right,
+        top: item.dataset.word === undefined ? top - 3 * knot : top + height * 0.08,
+        bottom: bottom + (item.dataset.total ? 6 * knot : 0),
+      };
     }
   );
 
@@ -93,12 +99,10 @@ function heroRug(section: HTMLElement, knot: number): Grid {
       const px = box.left + x * knot;
       const py = box.top + y * knot;
       const [width, height] = [(rx + 2) * knot, (ry + 1) * knot];
-      // A word's box is taller than its letters, so motifs may tuck under it.
-      const slack = rect.height * 0.08;
       return (
         px + width < rect.left ||
         px - width > rect.right ||
-        py + height < rect.top + slack ||
+        py + height < rect.top ||
         py - height > rect.bottom
       );
     });
