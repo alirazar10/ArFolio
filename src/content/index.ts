@@ -30,6 +30,8 @@ export interface AboutContent {
   languages: SpokenLanguage[];
   /** Kinds of carpet, with their Dari names. */
   weaves: { name: string; native: string }[];
+  /** Weaving tools. `pattern` is the drawing's name in `PATTERNS` (weave.ts). */
+  tools: { pattern: string; name: string; native: string; use: string }[];
 }
 
 export interface NavItem {

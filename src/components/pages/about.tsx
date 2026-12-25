@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ABOUT } from "@/content";
 import { heroImage } from "@/configs/cloudinary";
 import { Skills } from "../libs";
+import WovenPanel from "../libs/wovenPanel";
 import { generateImageUrl } from "../libs/imageCreator";
 
 export default function About(): React.ReactElement {
@@ -18,6 +19,21 @@ export default function About(): React.ReactElement {
           <a href={ABOUT.resumeHref} className="text-link mt-8 inline-block font-semibold">
             Resume (PDF)
           </a>
+          <h3 className="mt-14 text-3xl">The tools I wove with</h3>
+          <ul className="mt-6 grid max-w-[42rem] gap-8 sm:grid-cols-2">
+            {ABOUT.tools.map(({ pattern, name, native, use }) => (
+              <li key={pattern}>
+                <WovenPanel slug={pattern} className="aspect-[4/3]" />
+                <p className="mt-3 font-semibold">
+                  {name}
+                  <span lang="fa-AF" className="ms-2 text-muted">
+                    {native}
+                  </span>
+                </p>
+                <p className="text-base text-muted">{use}</p>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <div className="woven-frame max-lg:max-w-sm">

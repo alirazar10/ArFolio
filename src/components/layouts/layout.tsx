@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { FRINGE } from "@/utils/fringe";
-import { BORDER, CORD, GOLD, GUARD, HOOKS, THREAD } from "@/utils/weave";
+import { BORDER, CORD, GOLD, GUARD, HOOKS, KNOTS, THREAD } from "@/utils/weave";
 import Footer from "./footer";
 import Navbar from "./navbar";
 
@@ -15,6 +15,7 @@ const TILES = {
   "--gold": GOLD,
   "--hooks": HOOKS,
   "--thread": THREAD,
+  "--knots": KNOTS,
 } as CSSProperties;
 
 export default function Layout({ children }: LayoutProps): React.ReactElement {
