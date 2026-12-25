@@ -1,61 +1,68 @@
-"use client";
-import { EXPERIENCE } from "@/content/constants";
-import { Accordion } from "../libs";
-import ScrollRevealWrapper from "../libs/scrollRevealWrapper";
-import { useState } from "react";
+import { EXPERIENCE } from "@/content";
 
-const ITEM_LIMIT = 3;
+const current = EXPERIENCE.filter((job) => job.end_date === "Present");
+const earlier = EXPERIENCE.filter((job) => job.end_date !== "Present");
+
 export default function Experience(): React.ReactElement {
-  const [experienceItems, setExperienceItems] = useState(
-    EXPERIENCE.slice(0, ITEM_LIMIT)
-  );
-
-  const handleLoadMore = () => {
-    const currentExperienceItems = experienceItems.length;
-    const nextExperienceItems = EXPERIENCE.slice(
-      currentExperienceItems,
-      currentExperienceItems + ITEM_LIMIT
-    );
-    setExperienceItems([...experienceItems, ...nextExperienceItems]);
-  };
-
-  const handleLoadLess = () => {
-    setExperienceItems(experienceItems.slice(0, ITEM_LIMIT));
-  };
   return (
     <>
-      <div className="min-h-screen flex justify-center items-center max-w-3xl mx-auto">
-        <div className="w-full flex flex-col">
-          <ScrollRevealWrapper options={{ delay: 300 }}>
-            <h2 className="text-3xl font-bold text-primary-50 py-5 lg:py-10 text-left">
-              Where I Worked
-            </h2>
-          </ScrollRevealWrapper>
-          <ScrollRevealWrapper options={{ delay: 200 }}>
-            <Accordion items={experienceItems} />
-
-            <div className="text-center">
-              {experienceItems.length < EXPERIENCE.length ? (
-                <button
-                  type="button"
-                  className="text-white px-4 py-2 rounded-lg mt-4 outline outline-1 outline-primary-50 hover:outline-accent-500 hover:text-accent-500 transition-all duration-300 delay-300"
-                  onClick={handleLoadMore}
-                >
-                  Load More
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="text-white px-4 py-2 rounded-lg mt-4 outline outline-1 outline-primary-50 hover:outline-accent-500 hover:text-accent-500 transition-all duration-300 delay-300"
-                  onClick={handleLoadLess}
-                >
-                  Load less
-                </button>
-              )}
+      <h2 className="section-title">Experience</h2>
+      <ol className="mt-12">
+        {current.map((job) => (
+          <li key={job.company} className="pb-14">
+            <div className="guard-line" aria-hidden />
+            <div className="grid gap-x-12 gap-y-3 pt-8 lg:grid-cols-[18rem_1fr]">
+              <div>
+                <p className="font-display text-2xl leading-tight">
+                  {job.start_date} – {job.end_date}
+                </p>
+                <p className="text-base text-muted">{job.location}</p>
+              </div>
+              <div className="max-w-[44rem]">
+                <h3 className="text-3xl leading-tight lg:text-4xl">
+                  {job.title},{" "}
+                  {job.link ? (
+                    <a href={job.link} className="text-link">
+                      {job.company}
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </h3>
+                <p className="mt-2">{job.summary}</p>
+                {job.highlights.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-action">
+                    {job.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                {job.skills.length > 0 && (
+                  <p className="mt-4 text-base text-muted">{job.skills.join(", ")}</p>
+                )}
+              </div>
             </div>
-          </ScrollRevealWrapper>
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="guard-line" aria-hidden />
+      <h3 className="mt-8 text-3xl">Earlier</h3>
+      <ul className="mt-5 space-y-5">
+        {earlier.map((job) => (
+          <li key={job.company} className="grid gap-x-12 lg:grid-cols-[18rem_1fr]">
+            <span className="text-muted">
+              {job.start_date} – {job.end_date}
+            </span>
+            <p className="max-w-[44rem]">
+              <span className="font-semibold">
+                {job.title}, {job.company}.
+              </span>{" "}
+              {job.summary}
+            </p>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

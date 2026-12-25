@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Work",
+    "value": "work"
+  },
+  {
+    "label": "Experience",
+    "value": "experience"
+  },
+  {
+    "label": "About",
+    "value": "about"
+  },
+  {
+    "label": "Contact",
+    "value": "contact"
+  }
+]

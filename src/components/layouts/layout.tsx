@@ -1,20 +1,37 @@
-import BackToTop from "../libs/backToTop";
+import type { CSSProperties } from "react";
+import { BORDER, FRINGE, GUARD, HOOKS } from "@/utils/weave";
 import Footer from "./footer";
-import Header from "./header";
-import Sidebar from "./sidebar";
+import Navbar from "./navbar";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
+const TILES = {
+  "--border": BORDER,
+  "--guard": GUARD,
+  "--hooks": HOOKS,
+} as CSSProperties;
+
 export default function Layout({ children }: LayoutProps): React.ReactElement {
   return (
-    <div className="w-full min-h-screen " data-name="wrapper">
-      <Header />
-      <Sidebar />
-      <main className="min-h-0 bg-primary-500 h-full px-5">{children}</main>
+    <div style={TILES}>
+      <a
+        href="#main"
+        className="fixed left-4 top-3 z-50 -translate-y-20 bg-saffron px-4 py-2 font-semibold text-night focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main" tabIndex={-1} className="rug outline-none">
+        {children}
+      </main>
+      <div
+        aria-hidden
+        className="h-[56px] bg-night bg-size-[32px_56px] [background-repeat:round_no-repeat] [image-rendering:pixelated]"
+        style={{ backgroundImage: FRINGE }}
+      />
       <Footer />
-      <BackToTop />
     </div>
   );
 }

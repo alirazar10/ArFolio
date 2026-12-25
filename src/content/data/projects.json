@@ -1,0 +1,469 @@
+[
+  {
+    "slug": "fundevolve",
+    "featured": true,
+    "native_title": null,
+    "image": "/work/fundevolve-demo-cash-flow.webp",
+    "image_alt": "FundEvolve cash flow overview: $6,200 of income, and $4,369.15 of spending divided into four types",
+    "website_link": "https://fundevolve.com",
+    "github_link": null,
+    "role": "Lead software engineer",
+    "sections": [
+      {
+        "heading": "Leading the product",
+        "body": [
+          "I’ve led full-stack development of FundEvolve’s core product since November 2022, from the web app to the backend. I mentor developers, review their work and step in on the hardest problems."
+        ]
+      },
+      {
+        "heading": "Fixed rules first, then a language model",
+        "body": [
+          "Code does the maths. Fixed financial rules work out a person’s position, their options and the amounts, then a language model explains the result in plain language.",
+          "I built the checks around its “Future You” letters, so every figure matches one the rules produced and the wording never promises an outcome.",
+          "My work here also covers Financial Path, which shows how different choices could play out, and the Python services behind the AI features."
+        ]
+      },
+      {
+        "heading": "From raw transactions to a plan",
+        "body": [
+          "Bank and investment data arrives through Plaid and Questrade. The app gives people one place for their budgets, cash flow, net worth, investments and goals.",
+          "Spending is sorted into four types, including one for hidden or unexpected expenses. The annual view marks the months where more went out than came in."
+        ],
+        "image": {
+          "src": "/work/fundevolve-demo-annual-view.webp",
+          "alt": "FundEvolve annual view: monthly income and expenses, with July and September listed as money gap months",
+          "width": 2312,
+          "height": 1275,
+          "caption": "The annual view, with sample data. Spending went above income in July and September."
+        }
+      },
+      {
+        "heading": "Goals tied to real cash flow",
+        "body": [
+          "People can save for something, such as a rainy day fund or a trip, or pay off a debt, alone or with someone else. I added a check that compares each goal with the cash they have available."
+        ],
+        "image": {
+          "src": "/work/fundevolve-demo-goals-confirmed.webp",
+          "alt": "Two FundEvolve goals: a rainy day fund at 45.67% and a trip to Lisbon at 16.67%, each with its completion date",
+          "width": 1530,
+          "height": 860,
+          "caption": "Two savings goals, with sample data"
+        }
+      },
+      {
+        "heading": "When work becomes optional",
+        "body": [
+          "Work Optional estimates how much someone needs before paid work becomes a choice. It combines their savings and contributions with Canada’s public pensions (CPP and OAS), any workplace pension, and life events such as a career break.",
+          "It then tests the plan against 5,000 simulated markets and shows how often the money lasts.",
+          "A team built this feature. I worked on the app and on its savings target and contribution calculations."
+        ],
+        "image": {
+          "src": "/work/fundevolve-demo-simulations.webp",
+          "alt": "Probability of success: 80% of 5,000 simulated markets kept the plan funded through age 92, with the range of outcomes charted by age",
+          "width": 2235,
+          "height": 726,
+          "caption": "In this sample plan, the money lasts to age 92 in 80% of the simulations."
+        }
+      },
+      {
+        "heading": "Restructuring the application",
+        "body": [
+          "I reworked the heavy calculations in Cash Flow’s annual view, which made it load about 75% faster by my estimate. Later, I simplified how Cash Flow shares its data, so a small edit no longer updates the whole page.",
+          "I built most of a shared set of interface components, which the team and I have been using to replace Material UI."
+        ]
+      },
+      {
+        "heading": "Advisors and video checks",
+        "body": [
+          "Financial advisors use the same platform to review a client’s cash flow, investments, assets and debts, and to work through them together. I worked on its messaging, in-app notifications and email.",
+          "People can submit a financial video and get an analysis of its claims, benefits and risks. I added a live web search, so claims about current prices, rates or news are checked against dated sources."
+        ]
+      }
+    ],
+    "title": "FundEvolve",
+    "date": "2022 – present",
+    "description": "A financial wellness platform for women in Canada. It turns bank and investment accounts into one plan, with recommendations on what to do next.",
+    "technologies": [
+      "Next.js",
+      "JavaScript",
+      "Node.js",
+      "Strapi",
+      "PostgreSQL",
+      "Django",
+      "FastAPI",
+      "OpenAI"
+    ],
+    "image_caption": "The cash flow overview, with sample data"
+  },
+  {
+    "slug": "yar",
+    "native_title": null,
+    "image": "/work/yar-lessons.webp",
+    "image_alt": "The YAR lessons page in Dari: the student’s current lesson on polynomials, then maths chapters with progress bars",
+    "website_link": "https://bamaa.org/en",
+    "github_link": null,
+    "role": "Co-founder and lead engineer",
+    "sections": [
+      {
+        "heading": "Read, test, practise",
+        "body": [
+          "Each lesson has three steps: read it in short parts, take a short test, then practise. Progress bars show the student how far they are in the lesson and in the whole chapter.",
+          "The test explains the answer straight away, with the working written out."
+        ],
+        "image": {
+          "src": "/work/yar-lesson-test.webp",
+          "alt": "A short test in Dari with the correct answer marked in green and the working explained below it",
+          "width": 1440,
+          "height": 1180,
+          "caption": "The short test after a lesson, with the answer explained"
+        }
+      },
+      {
+        "heading": "Choosing the next question",
+        "body": [
+          "Each answer updates an estimate of how well the student knows that topic. The next question is chosen from that estimate, so two students working on the same subject take different routes through it.",
+          "I built the practice flow and connected it to the machine-learning service that does the estimating."
+        ],
+        "image": {
+          "src": "/work/yar-smart-practice.webp",
+          "alt": "A practice question in Dari about subtracting polynomials, with four answers and tags for topic and difficulty",
+          "width": 1440,
+          "height": 930,
+          "caption": "Smart practice, one question at a time"
+        }
+      },
+      {
+        "heading": "Explaining a wrong answer",
+        "body": [
+          "A student who gets stuck can photograph their handwritten solution. I built the workflow that reads the working, looks for the mistake and explains it.",
+          "It passes through several AI services, and any of them can be slow or fail. The layer I built between them and the app handles authentication, checks every request and response, and deals with the errors."
+        ]
+      },
+      {
+        "heading": "Practising for the real exam",
+        "body": [
+          "Kankor practice exams are timed, and anyone can start one without an account. Signing up lets a student save their results, review their answers and get recommendations."
+        ],
+        "image": {
+          "src": "/work/yar-exam-question.webp",
+          "alt": "A timed maths practice exam in Dari, with a question about geometric sequences and a grid of 41 numbered questions",
+          "width": 1260,
+          "height": 838,
+          "caption": "A maths practice exam: 41 questions, with the ones already answered in green"
+        }
+      },
+      {
+        "heading": "Made for Afghanistan",
+        "body": [
+          "Subjects and topics follow the Afghan curriculum, and the platform works in Dari, right to left. Lessons are mostly text, with no video required."
+        ],
+        "image": {
+          "src": "/work/yar-lesson-phone.webp",
+          "alt": "A lesson on polynomials in Dari on a phone, showing part three of six",
+          "width": 780,
+          "height": 1688,
+          "caption": "A lesson on a phone"
+        }
+      },
+      {
+        "heading": "My part",
+        "body": [
+          "I co-founded BAMAA, the company behind YAR, and I’m its COO as well as lead engineer. I build the web app, make the technical decisions with a small team, and help decide what comes next."
+        ]
+      }
+    ],
+    "title": "YAR",
+    "date": "2025 – present",
+    "description": "An AI-assisted learning platform for Afghan students. It picks each student’s next question, explains their mistakes and prepares them for the Kankor, the university entrance exam.",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "FastAPI",
+      "AWS Lambda"
+    ],
+    "featured": true,
+    "image_caption": "The new lessons page, in Dari, with a sample student"
+  },
+  {
+    "slug": "syncslabs",
+    "featured": false,
+    "native_title": null,
+    "image": "/work/syncslabs-inventory.webp",
+    "image_alt": "SyncSlabs inventory: marble slabs with photo, size, status, price, location and supplier",
+    "website_link": "https://www.syncslabs.com/en",
+    "github_link": null,
+    "role": "Design and development",
+    "sections": [
+      {
+        "heading": "Stone isn’t ordinary stock",
+        "body": [
+          "Ordinary stock software counts units. A stone business has slabs that are each a different size and pattern, get cut into pieces, and leave remainders worth selling."
+        ]
+      },
+      {
+        "heading": "One record per job",
+        "body": [
+          "A reservation holds specific slabs for one customer, so nobody can sell them twice. The same record carries the measurement visit, drawing approval, production and delivery.",
+          "Customers follow their job and approve the drawing through their own link, without an account."
+        ]
+      },
+      {
+        "heading": "Made for the warehouse",
+        "body": [
+          "Staff print barcode labels and scan them with a phone. For the workshop there are job drawings, with cut-outs and seams measured in millimetres, that export as DXF files for the cutting machine."
+        ],
+        "image": {
+          "src": "/work/syncslabs-phone.webp",
+          "alt": "SyncSlabs inventory on a phone, with slab photos and a scan button",
+          "width": 780,
+          "height": 1688,
+          "caption": "The same inventory on a phone, with the scan button in reach"
+        }
+      },
+      {
+        "heading": "Many businesses, kept apart",
+        "body": [
+          "Each business sees only its own data, enforced by the database as well as the app. Subscriptions run on Stripe, and the product is available in English and Dutch.",
+          "About 1,600 automated tests cover the business rules and main API routes."
+        ]
+      }
+    ],
+    "title": "SyncSlabs",
+    "date": "2025 – present",
+    "description": "Inventory and production software for stone businesses. It follows each slab from delivery and reservation through cutting to handover.",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "image_caption": "The inventory, from a demo business"
+  },
+  {
+    "slug": "hesab-ketab",
+    "native_title": "حساب کتاب",
+    "image": "/work/hesab-ketab-overview.webp",
+    "image_alt": "The Hesab Ketab web app, in Dari: a building’s current billing period and the households that still owe",
+    "website_link": "https://www.hesaabketab.com/en/",
+    "github_link": null,
+    "role": "Design and development",
+    "sections": [
+      {
+        "heading": "One bill, many households",
+        "body": [
+          "The government sends one bill to the building. Each household has its own submeter, and someone has to divide the total every month in a way the neighbours accept.",
+          "So a correct number isn’t enough. Every household also needs to see how its share was worked out."
+        ],
+        "image": {
+          "src": "/work/hesab-ketab-explained.webp",
+          "alt": "Hesab Ketab on a phone, in Dari: four bills, their total, and one household’s share explained line by line",
+          "width": 720,
+          "height": 1432,
+          "caption": "The green line says the households’ shares match the bills: 14,715.00. Below it, one household’s share is explained. Sample data."
+        }
+      },
+      {
+        "heading": "Shares that match the bill exactly",
+        "body": [
+          "Divide 1,000 by three and round each share, and you collect 999.99. Hesab Ketab stores money as whole minor units, rounds every share down, then gives the leftover units to the largest remainders.",
+          "Every calculation is then checked against the bill, and it fails loudly if the two don’t match."
+        ],
+        "demo": "bill-splitter"
+      },
+      {
+        "heading": "Why each household isn’t simply charged the public tariff",
+        "body": [
+          "Afghan electricity gets more expensive as you use more. A building billed as one large user reaches the expensive brackets, while each household on its own would not.",
+          "In one test case, charging households individually collected 3,000 against a bill of 5,200. The app starts from the real bill instead, and splits that."
+        ]
+      },
+      {
+        "heading": "What it runs on",
+        "body": [
+          "I rebuilt the original Flutter and Laravel app in 2026 as a Next.js web app and a React Native app. Both use the same API and the same calculation engine, so they can’t disagree about what a household owes.",
+          "Access rules live in the database itself, so residents can only read what they’re allowed to see. More than 130 automated tests cover the engine, database rules and web app."
+        ]
+      }
+    ],
+    "title": "Hesab Ketab",
+    "date": "2020 – present",
+    "description": "One electricity meter often serves a whole building in Afghanistan. Hesab Ketab splits the bill between households and shows each one how its share was worked out.",
+    "technologies": [
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "featured": false,
+    "image_caption": "A building’s summary in the app, with sample data"
+  },
+  {
+    "slug": "setaragan-zirak",
+    "featured": false,
+    "native_title": null,
+    "image": "/work/setaragan-zirak-admissions.webp",
+    "image_alt": "Setaragan Zirak School website: the admissions page, with buttons to apply or learn more",
+    "website_link": "https://setaraganzirakschool.edu.af",
+    "github_link": null,
+    "role": "Design and development",
+    "sections": [
+      {
+        "heading": "One place for the school",
+        "body": [
+          "Setaragan Zirak is a private school in Kabul. Its website introduces the teachers, facilities and news to families, takes admission applications, and shows people how to support students who need help with the cost."
+        ],
+        "image": {
+          "src": "/work/setaragan-zirak-facilities.webp",
+          "alt": "The facilities page, with cards for the science laboratory, computer lab and library",
+          "width": 1440,
+          "height": 900,
+          "caption": "The facilities page"
+        }
+      },
+      {
+        "heading": "Staff run it themselves",
+        "body": [
+          "I built an admin panel where staff update teachers, students, news, facilities and the homepage, and handle applications, donations and messages.",
+          "Access is set page by page for each person, so someone who writes the news doesn’t have to see the donations."
+        ]
+      },
+      {
+        "heading": "Made for simple hosting",
+        "body": [
+          "The site runs on ordinary shared hosting. I kept its use of the database light, and it reconnects on its own when the connection drops."
+        ]
+      }
+    ],
+    "title": "Setaragan Zirak School",
+    "date": "2025 – 2026",
+    "description": "Website for a private school in Kabul, with an admin panel where staff manage teachers, students, news, admissions and donations.",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "MySQL",
+      "TypeORM"
+    ],
+    "image_caption": "The admissions page"
+  },
+  {
+    "slug": "saraya",
+    "native_title": null,
+    "image": "/work/saraya.webp",
+    "image_alt": "Saraya shop homepage with a gold leaf necklace on a stone bust",
+    "website_link": "https://www.sarayastudio.com/en",
+    "github_link": "https://github.com/alirazar10/saraya",
+    "role": "Design and development",
+    "sections": [
+      {
+        "heading": "A shop without a checkout",
+        "body": [
+          "Saraya’s customers mostly arrive from Instagram on a phone, and the shop takes cash on delivery. A card checkout would have been the wrong thing to build."
+        ]
+      },
+      {
+        "heading": "An order that starts on the site and ends in a chat",
+        "body": [
+          "When a customer sends their bag, the server checks every piece, option and quantity again and takes prices from the catalogue, never from the browser. It saves a numbered order, then opens WhatsApp with the message already written.",
+          "If saving fails, the customer can still send the order. Losing an order number is better than losing the sale."
+        ]
+      },
+      {
+        "heading": "Run by the shop",
+        "body": [
+          "The owner edits products, collections and the homepage in Sanity, and follows each order from new to delivered on a private admin page.",
+          "The shop is in English and Dari. Anything not translated yet appears in English."
+        ]
+      }
+    ],
+    "title": "Saraya",
+    "date": "2026",
+    "description": "An online shop for a handmade jewellery brand in Kabul. Customers fill a bag and send the order over WhatsApp, then pay on delivery.",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Sanity",
+      "Supabase",
+      "next-intl"
+    ],
+    "featured": false,
+    "image_caption": "The shop’s homepage"
+  },
+  {
+    "slug": null,
+    "native_title": null,
+    "image": null,
+    "image_alt": null,
+    "website_link": null,
+    "github_link": "https://github.com/alirazar10/seal-tech-pro",
+    "role": null,
+    "sections": [],
+    "title": "Seal Tech Pro",
+    "date": "2026",
+    "description": "Marketing site for a shower repair company in Australia, with a page for each city it serves.",
+    "technologies": [
+      "Next.js",
+      "Tailwind CSS"
+    ],
+    "featured": false,
+    "image_caption": null
+  },
+  {
+    "slug": null,
+    "native_title": null,
+    "image": null,
+    "image_alt": null,
+    "website_link": null,
+    "github_link": "https://github.com/alirazar10/yt-ad-skipper",
+    "role": null,
+    "sections": [],
+    "title": "YT Ad Skipper",
+    "date": "2024",
+    "description": "Chrome extension that presses YouTube’s skip button for you after a delay you choose.",
+    "technologies": [
+      "React",
+      "Chrome extension"
+    ],
+    "featured": false,
+    "image_caption": null
+  },
+  {
+    "slug": null,
+    "native_title": null,
+    "image": null,
+    "image_alt": null,
+    "website_link": null,
+    "github_link": "https://github.com/alirazar10/laravel-validation-persian-dari-farsi",
+    "role": null,
+    "sections": [],
+    "title": "Laravel validation in Dari",
+    "date": "2023",
+    "description": "Persian and Dari translations of Laravel’s validation messages.",
+    "technologies": [
+      "PHP",
+      "Laravel"
+    ],
+    "featured": false,
+    "image_caption": null
+  },
+  {
+    "slug": null,
+    "native_title": null,
+    "image": null,
+    "image_alt": null,
+    "website_link": null,
+    "github_link": null,
+    "role": null,
+    "sections": [],
+    "title": "Paras: Refugees Guide",
+    "date": "2021",
+    "description": "Mobile app that helps refugees find humanitarian services in their host country, in five languages.",
+    "technologies": [
+      "Flutter"
+    ],
+    "featured": false,
+    "image_caption": null
+  }
+]

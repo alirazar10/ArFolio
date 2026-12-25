@@ -1,78 +1,78 @@
-"use client";
-import { skills } from "@/content/constants";
-import { useRef } from "react";
+import Image from "next/image";
+import { ABOUT } from "@/content";
+import { heroImage } from "@/configs/cloudinary";
 import { Skills } from "../libs";
-import ScrollRevealWrapper from "../libs/scrollRevealWrapper";
+import { generateImageUrl } from "../libs/imageCreator";
 
 export default function About(): React.ReactElement {
-  const experienceRef = useRef<HTMLDivElement>(null);
-
   return (
-    <div className="flex justify-center items-center w-full h-full">
-      <div className="relative ">
-        <ScrollRevealWrapper options={{}}>
-          <div
-            ref={experienceRef}
-            className="py-8 p-4 pt-6 lg:px-10 space-y-2 lg:space-y-3 lg:w-full lg:pr-[35%] "
-            data-name="about-content"
-          >
-            <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-primary-50 py-2">
-              The Story Behind the Pixel
-            </h2>
-            <p className="text-primary-100 text-justify text-sm lg:text-base leading-6 lg:leading-7">
-              Hello, I&lsquo;m Ali Reza - a full stack developer with a passion
-              for building pixel-perfect websites and web applications. My
-              journey into the world of technology began when I was a school
-              student, working as a technician for a small ISP company. From
-              there, my interest in computer science grew, and I knew that I had
-              found my calling.
-            </p>
-            <p className="text-primary-100 text-justify text-sm lg:text-base leading-6 lg:leading-7">
-              Looking back at my journey so far, I was able to grab the
-              opportunities to work in several organizations like Kateb
-              University, Mustafa Group based in Dubai, and as a freelance, grow
-              and develop my skills as a Full-stack developer, that led me to my
-              current role in a Canadian base start-up. Furthermore, working on
-              a variety of projects, including some of my own, has helped me
-              build expertise in various areas of web development.
-            </p>
-            <p className="text-primary-100 text-justify text-sm lg:text-base leading-6 lg:leading-7">
-              I believe that technology is a powerful tool that has the ability
-              to bring people together and make their lives easier, especially
-              in a world that is rapidly changing and presenting new challenges.
-              That&lsquo;s why I&lsquo;m dedicated to creating intuitive,
-              user-friendly digital experiences that help businesses and
-              individuals achieve their goals.
-            </p>
-            <p className="text-primary-100 text-justify text-sm lg:text-base leading-6 lg:leading-7">
-              When I&lsquo;m not busy coding, you can find me exploring the
-              great outdoors or enjoying a hot cup of coffee. Thanks for taking
-              the time to get to know me a little better - I can&lsquo;t wait to
-              work together and bring your ideas to life!
-            </p>
-            <div className="mt-5">
-              <a
-                className="px-8 py-2 text-lg font-semibold outline outline-1 outline-primary-50 text-primary-50 hover:outline-accent-500 hover:text-accent-500 rounded-md mt-6 inline-block"
-                href={"/assets/alireza-cv.pdf"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Download My Resume</span>
-              </a>
-            </div>
+    <>
+      <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-20">
+        <div>
+          <h2 className="section-title max-w-3xl">{ABOUT.heading}</h2>
+          <div className="mt-8 max-w-[42rem] space-y-5 text-lg">
+            {ABOUT.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        </ScrollRevealWrapper>
-        <div className=" rounded-md  lg:absolute lg:top-2/4 lg:-translate-y-2/4 lg:left-[70%] ">
-          <ScrollRevealWrapper options={{ origin: "right", delay: 200 }}>
-            <div className="lg:bg-secondary-600 px-8 py-10 lg:shadow-primary lg:border lg:border-primary-700 rounded-md">
-              <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-primary-50 pb-5 transition-all duration-300 ">
-                Skills and Expertise
-              </h2>
-              <Skills skills={skills} />
+          <a href={ABOUT.resumeHref} className="text-link mt-8 inline-block font-semibold">
+            Resume (PDF)
+          </a>
+        </div>
+        <div>
+          <div className="woven-frame max-lg:max-w-sm">
+            <Image
+              src={generateImageUrl(heroImage.imagePublicId, 1200)}
+              width={704}
+              height={792}
+              sizes="(min-width: 992px) 352px, 100vw"
+              alt="Ali Reza sitting at a desk in a computer lab, chin resting on one hand"
+              className="aspect-[8/9] w-full object-cover object-[52%_50%]"
+            />
+          </div>
+          <dl className="mt-6 space-y-4 text-base">
+            <div>
+              <dt className="text-muted">Based in</dt>
+              <dd>{ABOUT.location}</dd>
             </div>
-          </ScrollRevealWrapper>
+            <div>
+              <dt className="text-muted">Studied</dt>
+              <dd>{ABOUT.education}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Wove</dt>
+              {ABOUT.weaves.map(({ name, native }) => (
+                <dd key={name}>
+                  {name}
+                  <span lang="fa-AF" className="ms-2 text-muted">
+                    {native}
+                  </span>
+                </dd>
+              ))}
+            </div>
+            <div>
+              <dt className="text-muted">Speaks</dt>
+              {ABOUT.languages.map((language) => (
+                <dd key={language.name} className="flex justify-between gap-4">
+                  <span>
+                    {language.name}
+                    {language.native && (
+                      <span
+                        lang={language.name === "Pashto" ? "ps" : "fa-AF"}
+                        className="ms-2 text-muted"
+                      >
+                        {language.native}
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-muted">{language.level}</span>
+                </dd>
+              ))}
+            </div>
+          </dl>
         </div>
       </div>
-    </div>
+      <Skills />
+    </>
   );
 }

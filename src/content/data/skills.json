@@ -1,0 +1,64 @@
+[
+  {
+    "group": "Languages",
+    "items": [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "PHP",
+      "SQL"
+    ]
+  },
+  {
+    "group": "Frontend and mobile",
+    "items": [
+      "React",
+      "Next.js",
+      "React Native",
+      "Tailwind CSS",
+      "Flutter"
+    ]
+  },
+  {
+    "group": "Backend",
+    "items": [
+      "Node.js",
+      "Strapi",
+      "Django",
+      "Django REST Framework",
+      "Laravel",
+      "Flask"
+    ]
+  },
+  {
+    "group": "Data",
+    "items": [
+      "PostgreSQL",
+      "Supabase",
+      "MySQL",
+      "MS SQL Server",
+      "Tableau"
+    ]
+  },
+  {
+    "group": "AI",
+    "items": [
+      "OpenAI",
+      "RAG",
+      "Qdrant",
+      "faster-whisper"
+    ]
+  },
+  {
+    "group": "Integrations and tools",
+    "items": [
+      "Plaid",
+      "Questrade",
+      "Stripe",
+      "Sanity",
+      "Docker",
+      "Git",
+      "Vercel"
+    ]
+  }
+]

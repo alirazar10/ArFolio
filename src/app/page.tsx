@@ -1,61 +1,35 @@
-import dynamic from 'next/dynamic';
-import { Suspense } from 'react';
+import type { Metadata } from "next";
+import Teeth from "@/components/libs/teeth";
+import { Hero, About, Experience, Works, Contact } from "@/components/pages";
 
-// Lazy load components for better performance
-const Hero = dynamic(() => import('@/components/pages').then(mod => ({ default: mod.Hero })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center">Loading...</div>
-});
-
-const About = dynamic(() => import('@/components/pages').then(mod => ({ default: mod.About })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center">Loading...</div>
-});
-
-const Experience = dynamic(() => import('@/components/pages').then(mod => ({ default: mod.Experience })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center">Loading...</div>
-});
-
-const Works = dynamic(() => import('@/components/pages').then(mod => ({ default: mod.Works })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center">Loading...</div>
-});
-
-const Contact = dynamic(() => import('@/components/pages').then(mod => ({ default: mod.Contact })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center">Loading...</div>
-});
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home(): React.ReactElement {
   return (
-    <div className="xl:max-w-5xl mx-auto">
-      <section
-        id="home"
-        className="min-h-screen xl:max-w-[992px] mx-auto flex items-center my-20 relative"
-      >
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading hero...</div>}>
-          <Hero />
-        </Suspense>
+    <>
+      <Hero />
+      <section id="work" className="ground-indigo">
+        <Teeth above="madder" below="indigo" />
+        <Works />
       </section>
-      <section id="about" className="min-h-screen py-20">
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading about...</div>}>
-          <About />
-        </Suspense>
-      </section>
-      <section id="experience" className="min-h-screen py-20">
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading experience...</div>}>
+      <section id="experience" className="ground-saffron">
+        <Teeth above="indigo" below="saffron" />
+        <div className="shell pb-20 pt-14 lg:pb-28 lg:pt-20">
           <Experience />
-        </Suspense>
+        </div>
       </section>
-      <section id="work" className="min-h-screen py-20">
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading works...</div>}>
-          <Works />
-        </Suspense>
+      <section id="about" className="ground-green">
+        <Teeth above="saffron" below="green" />
+        <div className="shell pb-20 pt-14 lg:pb-28 lg:pt-20">
+          <About />
+        </div>
       </section>
-      <section
-        id="contact"
-        className="min-h-screen flex items-center py-20"
-      >
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading contact...</div>}>
+      <section id="contact" className="ground-madder">
+        <Teeth above="green" below="madder" />
+        <div className="shell pb-20 pt-14 lg:pb-28 lg:pt-20">
           <Contact />
-        </Suspense>
+        </div>
       </section>
-    </div>
+    </>
   );
 }
