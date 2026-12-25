@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           height={900}
           preload
           sizes="(min-width: 1312px) 1120px, 100vw"
-          className="border-4 border-saffron"
+          className="gold-frame"
         />
         {project.image_caption && (
           <p className="mt-3 text-base text-muted">{project.image_caption}</p>
@@ -128,7 +128,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       width={section.image.width}
                       height={section.image.height}
                       sizes="(min-width: 736px) 672px, 100vw"
-                      className={`border-4 border-line ${
+                      className={`gold-frame ${
                         section.image.height > section.image.width ? "max-w-xs" : ""
                       }`}
                     />
@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 )}
               </section>
             ))}
-            <section className="border-4 border-saffron bg-surface p-6 sm:p-8">
+            <section className="gold-frame bg-surface p-6 sm:p-8">
               <h2 className="text-3xl leading-tight">Working on something like this?</h2>
               <p className="mt-3 text-lg">
                 Tell me about it at{" "}

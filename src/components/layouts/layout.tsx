@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { BORDER, FRINGE, GUARD, HOOKS } from "@/utils/weave";
+import { FRINGE } from "@/utils/fringe";
+import { BORDER, CORD, GOLD, GUARD, HOOKS } from "@/utils/weave";
 import Footer from "./footer";
 import Navbar from "./navbar";
 
@@ -10,6 +11,8 @@ interface LayoutProps {
 const TILES = {
   "--border": BORDER,
   "--guard": GUARD,
+  "--cord": CORD,
+  "--gold": GOLD,
   "--hooks": HOOKS,
 } as CSSProperties;
 
@@ -28,7 +31,7 @@ export default function Layout({ children }: LayoutProps): React.ReactElement {
       </main>
       <div
         aria-hidden
-        className="h-[56px] bg-night bg-size-[32px_56px] [background-repeat:round_no-repeat] [image-rendering:pixelated]"
+        className="h-[72px] bg-night bg-size-[90px_72px] [background-repeat:round_no-repeat] md:h-[96px] md:bg-size-[120px_96px]"
         style={{ backgroundImage: FRINGE }}
       />
       <Footer />

@@ -383,20 +383,32 @@ export function projectRug(slug: string, width: number, height: number): Grid {
 }
 
 /** The grid as an SVG image, with neighbouring knots of one colour merged. */
-export function toSvg(grid: Grid, skip?: Yarn): string {
+export function toSvg(grid: Grid): string {
   const paths = new Map<Yarn, string>();
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width;) {
       const yarn = grid.get(x, y);
       let end = x + 1;
       while (end < grid.width && grid.get(end, y) === yarn) end++;
-      if (yarn !== skip)
-        paths.set(yarn, `${paths.get(yarn) ?? ""}M${x} ${y}h${end - x}v1h${x - end}z`);
+      paths.set(yarn, `${paths.get(yarn) ?? ""}M${x} ${y}h${end - x}v1h${x - end}z`);
       x = end;
     }
   }
   const body = [...paths].map(([yarn, d]) => `<path fill="${YARN[yarn]}" d="${d}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${grid.width}" height="${grid.height}" viewBox="0 0 ${grid.width} ${grid.height}" shape-rendering="crispEdges">${body}</svg>`;
+}
+
+/** Pixels per knot in the images below, enough to show the strands clearly. */
+const KNOT = 8;
+
+/**
+ * Like `toSvg`, with every knot showing its two slanted strands, as loom.ts draws
+ * them: light on the left, darker on the right, and shadow in between.
+ */
+function toKnots(grid: Grid): string {
+  const { width, height } = grid;
+  const flat = toSvg(grid).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width * KNOT}" height="${height * KNOT}" viewBox="0 0 ${width} ${height}"><pattern id="k" width="1" height="1" patternUnits="userSpaceOnUse"><path fill-opacity=".32" d="M0 0L.5 .28L1 0zM0 .66L.5 1L1 .66V1H0z"/><path fill="#fff" fill-opacity=".08" d="M0 0L.5 .28V1L0 .66z"/><path fill-opacity=".06" d="M1 0L.5 .28V1L1 .66z"/></pattern><g shape-rendering="crispEdges">${flat}</g><path fill="url(#k)" d="M0 0h${width}v${height}H0z"/></svg>`;
 }
 
 export const svgUrl = (svg: string): string =>
@@ -535,19 +547,18 @@ export function teeth(above: Ground, below: Ground): string {
   return `${svgUrl(toSvg(g))}, ${behind}`;
 }
 
-/** Warp threads knotted into tassels where the rug ends. */
-function fringeTile(): Grid {
-  const g = new Grid(8, 14, "night");
-  g.rect(0, 0, 8, 1, "wool");
-  g.rect(2, 1, 4, 2, "wool");
-  g.rect(3, 3, 2, 2, "camel");
-  g.rect(2, 5, 1, 8, "wool");
-  g.rect(4, 5, 1, 9, "wool");
-  g.rect(5, 5, 1, 7, "wool");
+/** The striped cord between two bands of a carpet. It runs in any direction. */
+function cordTile(): Grid {
+  const g = new Grid(4, 4, "saffron");
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) if ((x + y) % 4 > 1) g.set(x, y, "madder");
+  }
   return g;
 }
 
-export const BORDER = svgUrl(toSvg(mainBorder()));
-export const GUARD = svgUrl(toSvg(guardBorder()));
-export const HOOKS = svgUrl(toSvg(hookTile()));
-export const FRINGE = svgUrl(toSvg(fringeTile(), "night"));
+export const BORDER = svgUrl(toKnots(mainBorder()));
+export const GUARD = svgUrl(toKnots(guardBorder()));
+/** Plain gold knots, for framing pictures. */
+export const GOLD = svgUrl(toKnots(new Grid(6, 6, "saffron")));
+export const CORD = svgUrl(toKnots(cordTile()));
+export const HOOKS = svgUrl(toKnots(hookTile()));

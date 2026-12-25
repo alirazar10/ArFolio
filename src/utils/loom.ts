@@ -4,6 +4,7 @@ const SHADES = 9;
 const MIDDLE = 4;
 const PART_MS = 700;
 
+/** Lightens (up to 1) or darkens (down to -1) a colour. */
 const shade = (hex: string, amount: number): string => {
   const target = amount > 0 ? 255 : 0;
   const mix = Math.abs(amount);

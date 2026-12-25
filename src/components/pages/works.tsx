@@ -8,7 +8,7 @@ function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement 
   const { featured } = project;
   return (
     <article
-      className={`ground-${groundOf(project.slug)} group relative flex flex-col ${
+      className={`ground-${groundOf(project.slug)} corded group relative flex flex-col ${
         featured ? "lg:col-span-2" : ""
       }`}
     >
@@ -66,11 +66,12 @@ export default function Works(): React.ReactElement {
         </p>
       </div>
       <div className="px-[12px] md:px-[56px]">
-        <div className="grid gap-1.5 border-y-[6px] border-saffron bg-saffron md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-(--cord-width) bg-[#5f0c1b] pt-(--cord-width) md:grid-cols-2 lg:grid-cols-4">
           {CASE_STUDIES.map((project) => (
             <CaseStudyCard key={project.slug} project={project} />
           ))}
         </div>
+        <div className="cord" aria-hidden />
       </div>
 
       <div className="shell pb-20 pt-16 lg:pb-24">
