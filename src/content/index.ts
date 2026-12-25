@@ -122,8 +122,8 @@ export const SOCIAL_LINKS: Record<string, SocialLink> = socialLinksJson;
 export const MENU_ITEM: NavItem[] = navJson;
 export const META_TAGS: MetaTagConfig = metaJson;
 
-export const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL || "https://www.imali.dev";
+/** Always the public address, so no deployment can point search engines elsewhere. */
+export const BASE_URL = META_TAGS.url;
 export const CONTACT_EMAIL = "aliraza.r10@gmail.com";
 
 const isCaseStudy = (project: Project): project is CaseStudy =>

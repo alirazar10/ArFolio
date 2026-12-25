@@ -35,6 +35,13 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // The preview site is a copy, so keep it out of search results. Don't block
+        // it in robots.txt instead: crawlers have to load a page to see this.
+        source: "/:path*",
+        has: [{ type: "host", value: "dev\\.imali\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
     ];
   },
 };
