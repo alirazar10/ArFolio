@@ -1,10 +1,57 @@
 {
-  "heading": "The Story Behind the Pixel",
+  "heading": "From the carpet loom to lead engineer",
   "paragraphs": [
-    "Hello, I‘m Ali Reza; a Lead Full-Stack Software Engineer with 9+ years of experience building and scaling production applications across FinTech, EdTech, and data-driven products. My journey into technology began when I was a school student, working as a technician for a small ISP company. From there, my interest in computer science grew, and I knew I had found my calling.",
-    "Since then I‘ve worked across universities, startups, and freelance projects, growing from web developer to leading engineering teams. I currently lead full-stack development at FundEvolve, a Canadian-based financial wellness platform, where I build financial workflows, AI-powered insights, and advisor collaboration tools. I also co-founded BAMAA, where I lead engineering for YAR, an AI-assisted learning platform built for Afghan students.",
-    "I believe that technology is a powerful tool that has the ability to bring people together and make their lives easier, especially in a world that is rapidly changing and presenting new challenges. That‘s why I‘m dedicated to creating intuitive, user-friendly digital experiences that help businesses and individuals achieve their goals.",
-    "When I‘m not busy coding, you can find me exploring the great outdoors or enjoying a hot cup of coffee. Thanks for taking the time to get to know me a little better - I can‘t wait to work together and bring your ideas to life!"
+    "I wove Afghan carpets for more than ten years. You follow a pattern, one knot at a time, until the whole picture is there. I still build software that way. I don’t have any of the carpets I made, so I wove this one in code.",
+    "I was still in high school when I got my first job in technology, as a technician for a small internet provider. That’s where my curiosity about computers began.",
+    "Since then I’ve worked for a university, startups and freelance clients, and grown from a web developer into an engineer who leads teams. Today I build financial planning tools at FundEvolve, lead engineering for YAR, a learning platform for Afghan students, and work on client projects with Zorveen. I usually take a product the whole way, from understanding the problem and designing the system to getting it live.",
+    "Much of my work outside FundEvolve is for people in Afghanistan: students preparing for the Kankor exam, neighbours splitting an electricity bill, a jewellery maker selling from Kabul. It has to read as well in Dari as it does in English, and it has to work on a phone.",
+    "Away from the keyboard, I’m usually outdoors or holding a hot cup of coffee."
   ],
-  "resumeHref": "/assets/alireza-cv.pdf"
+  "resumeHref": "/assets/alireza-cv.pdf",
+  "location": "Islamabad, Pakistan, working remotely",
+  "education": "BSc Computer Science, Kateb University, Kabul, 2013–2016",
+  "languages": [
+    {
+      "name": "Dari",
+      "native": "دری",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional"
+    },
+    {
+      "name": "Urdu and Hindi",
+      "level": "Advanced"
+    },
+    {
+      "name": "Pashto",
+      "native": "پښتو",
+      "level": "Intermediate"
+    }
+  ],
+  "weaves": [
+    {
+      "name": "Merinos",
+      "native": "مرینوس"
+    },
+    {
+      "name": "Chobrang",
+      "native": "چوبرنگ"
+    }
+  ],
+  "tools": [
+    {
+      "pattern": "changak",
+      "name": "Changak",
+      "native": "چنگک",
+      "use": "A knife with a hook. The hook pulls the yarn through and the blade cuts it."
+    },
+    {
+      "pattern": "shana",
+      "name": "Shana",
+      "native": "شانه",
+      "use": "A heavy comb. It beats each row of knots down tight."
+    }
+  ]
 }

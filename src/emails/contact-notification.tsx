@@ -23,11 +23,11 @@ const colors = {
   bg: "#F3F3F2",
   card: "#FFFFFF",
   border: "#E5E5E4",
-  headerBg: "#0B0C0F",
+  headerBg: "#951426",
   ink: "#0B0C0F",
   muted: "#6E7071",
-  accent: "#E8A33D",
-  accentInk: "#33220A",
+  accent: "#eba52f",
+  accentInk: "#2b0a12",
   messageBg: "#F6F6F5",
 };
 
@@ -96,7 +96,7 @@ export function ContactNotificationEmail({
                   {name}
                 </Text>
                 <Text style={{ margin: "2px 0 0", fontSize: 14 }}>
-                  <Link href={`mailto:${email}`} style={{ color: colors.accent, textDecoration: "none" }}>
+                  <Link href={`mailto:${email}`} style={{ color: colors.headerBg }}>
                     {email}
                   </Link>
                 </Text>

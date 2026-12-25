@@ -1,0 +1,6 @@
+{
+  // `next dev` and `next build` each write their own route types, and reading both
+  // at once makes them clash. next-env.d.ts already imports the set in use.
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", ".next"]
+}

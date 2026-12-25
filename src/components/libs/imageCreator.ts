@@ -1,12 +1,12 @@
-import { fill, limitFill } from "@cloudinary/url-gen/actions/resize";
-import { cld } from "@/configs/cloudinary";
+import { limitFit } from "@cloudinary/url-gen/actions/resize";
 import { format, quality } from "@cloudinary/url-gen/actions/delivery";
-import { autoGravity } from "@cloudinary/url-gen/qualifiers/gravity";
+import { cld } from "@/configs/cloudinary";
 
-export const generateImageUrl = (imagePublicId: string, width: number = 0): string =>
+/** Cloudinary URL for an image, scaled down to `width` if it is larger. */
+export const generateImageUrl = (imagePublicId: string, width: number): string =>
   cld
     .image(imagePublicId)
-    .resize(fill().width("0.5").gravity(autoGravity()))
+    .resize(limitFit().width(width))
     .delivery(format("auto"))
     .delivery(quality("auto"))
     .toURL();

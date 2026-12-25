@@ -1,125 +1,113 @@
-"use client";
-import { projects } from "@/content";
-import { useState } from "react";
-import { motion } from "motion/react";
-import { IoLogoGithub, IoLogoGooglePlaystore, IoArrowForward } from "react-icons/io5";
-import Reveal from "../libs/reveal";
-import { fadeUp } from "@/configs/motion";
+import Image from "next/image";
+import Link from "next/link";
+import { CASE_STUDIES, GITHUB_PROJECTS, OTHER_PROJECTS, type CaseStudy } from "@/content";
+import { groundOf } from "@/utils/weave";
+import WovenPanel from "../libs/wovenPanel";
 
-const COL_LIMIT = 3;
-export default function Works(): React.ReactElement {
-  const [displayedProjects, setDisplayedProjects] = useState(
-    projects.slice(0, COL_LIMIT)
-  );
-
-  const loadMore = () => {
-    const currentLength = displayedProjects.length;
-    const nextProjects = projects.slice(currentLength, currentLength + COL_LIMIT);
-    setDisplayedProjects([...displayedProjects, ...nextProjects]);
-  };
-
-  const showLess = () => {
-    setDisplayedProjects(projects.slice(0, COL_LIMIT));
-  };
-
+function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement {
+  const { featured } = project;
   return (
-    <div className="h-full flex flex-col justify-start items-start w-full">
-      <Reveal>
-        <p className="font-mono text-accent-500 text-xs tracking-widest uppercase mb-3">
-          Projects
+    <article
+      className={`ground-${groundOf(project.slug)} corded group relative flex flex-col ${
+        featured ? "lg:col-span-2" : ""
+      }`}
+    >
+      {/* A 3:2 panel leaves a 16:10 opening in its frame, give or take a knot, so the
+          whole screenshot can fill it. */}
+      <WovenPanel slug={project.slug} className="aspect-[3/2]">
+        <Image
+          src={project.image}
+          alt={project.image_alt}
+          width={1440}
+          height={900}
+          sizes={
+            featured
+              ? "(min-width: 768px) 50vw, 100vw"
+              : "(min-width: 992px) 25vw, (min-width: 768px) 50vw, 100vw"
+          }
+          className="size-full object-cover object-top in-data-framed:object-fill"
+        />
+      </WovenPanel>
+      <div className="grow p-5 pb-8 sm:p-7">
+        <h3
+          className={`flex flex-wrap items-baseline gap-x-4 leading-none ${
+            featured ? "text-5xl lg:text-7xl" : "text-4xl"
+          }`}
+        >
+          <Link
+            href={`/work/${project.slug}`}
+            className="after:absolute after:inset-0 group-hover:text-action"
+          >
+            {project.title}
+          </Link>
+          {project.native_title && (
+            <span lang="fa-AF" dir="rtl" className="text-[0.7em] text-action">
+              {project.native_title}
+            </span>
+          )}
+        </h3>
+        <p className={`mt-4 max-w-[38rem] ${featured ? "text-lg" : ""}`}>{project.description}</p>
+        <p className="mt-3 text-base text-muted">{project.technologies.join(", ")}</p>
+        <p className="text-link mt-4 inline-block font-semibold" aria-hidden>
+          Read the case study
         </p>
-        <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-primary-50 mb-8">
-          Work Showcase
-        </h2>
-      </Reveal>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
-        {displayedProjects.map((item, index) => (
-          <motion.div
-            key={item.title}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{
-              duration: 0.4,
-              delay: (index % COL_LIMIT) * 0.1,
-              ease: [0.645, 0.045, 0.355, 1],
-            }}
-            className="group flex flex-col bg-secondary-500 p-5 pt-6 border border-secondary-700 hover:border-accent-500/50 shadow-primary rounded-lg translate-y-0 hover:-translate-y-1.5 transition-all duration-300"
-          >
-            <h3 className="font-display text-xl font-bold text-primary-100 group-hover:text-accent-500 transition-colors duration-300 mb-1">
-              {item.title}
-            </h3>
-            <p className="font-mono text-[11px] text-primary-400 mb-3">{item.date}</p>
-            <div className="h-full flex flex-col justify-between">
-              <p className="text-primary-300 text-sm lg:text-base leading-6">
-                {item.description}
-              </p>
-              <div className="flex gap-2 flex-wrap mt-4">
-                {item.technologies.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="font-mono text-[10px] px-2.5 py-1 rounded-full border border-secondary-600 text-primary-300"
-                  >
-                    {tech}
+      </div>
+    </article>
+  );
+}
+
+export default function Works(): React.ReactElement {
+  return (
+    <>
+      <div className="shell pb-10 pt-14 lg:pt-20">
+        <h2 className="section-title">Work</h2>
+        <p className="mt-5 max-w-xl text-xl text-ink">
+          Every project has its own pattern. Open one to see what I built and why.
+        </p>
+      </div>
+      <div className="px-[12px] md:px-[56px]">
+        <div className="grid gap-(--cord-width) bg-[#5f0c1b] pt-(--cord-width) md:grid-cols-2 lg:grid-cols-4">
+          {CASE_STUDIES.map((project) => (
+            <CaseStudyCard key={project.slug} project={project} />
+          ))}
+        </div>
+        <div className="cord" aria-hidden />
+      </div>
+
+      <div className="shell pb-20 pt-16 lg:pb-24">
+        <h3 className="text-3xl">Smaller and earlier projects</h3>
+        <ul className="mt-6">
+          {OTHER_PROJECTS.map((project) => (
+            <li
+              key={project.title}
+              className="grid gap-x-8 gap-y-1 threaded pb-5 pt-7 md:grid-cols-[7rem_15rem_1fr]"
+            >
+              <span className="text-muted tabular-nums">{project.date}</span>
+              <span className="font-semibold">{project.title}</span>
+              <span>
+                {project.description}
+                {project.technologies.length > 0 && (
+                  <span className="block text-base text-muted">
+                    {project.technologies.join(", ")}
                   </span>
-                ))}
-              </div>
-            </div>
-            <div className="flex justify-end items-center mt-4 gap-3">
-              {item.website_link && (
-                <a
-                  href={item.website_link}
-                  aria-label="Website link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoArrowForward className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-              {item.github_link && (
-                <a
-                  href={item.github_link}
-                  aria-label="GitHub link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoLogoGithub className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-              {item.playstore_link && (
-                <a
-                  href={item.playstore_link}
-                  aria-label="Playstore link"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-transform duration-300 hover:scale-125"
-                >
-                  <IoLogoGooglePlaystore className="text-xl text-primary-200 hover:text-accent-500" />
-                </a>
-              )}
-            </div>
-          </motion.div>
-        ))}
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="thread" aria-hidden />
+        <p className="mt-6">
+          <span className="text-muted">Also on GitHub: </span>
+          {GITHUB_PROJECTS.map((project, index) => (
+            <span key={project.title}>
+              {index > 0 && ", "}
+              <a href={project.github_link ?? undefined} className="text-link">
+                {project.title}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
-      <div className="text-center w-full mt-8">
-        {displayedProjects.length < projects.length ? (
-          <button
-            className="font-mono text-xs tracking-widest uppercase text-primary-100 px-6 py-2 rounded-lg border border-primary-50 hover:border-accent-500 hover:text-accent-500 transition-all duration-300"
-            onClick={loadMore}
-          >
-            Load More
-          </button>
-        ) : (
-          <button
-            className="font-mono text-xs tracking-widest uppercase text-primary-100 px-6 py-2 rounded-lg border border-primary-50 hover:border-accent-500 hover:text-accent-500 transition-all duration-300"
-            onClick={showLess}
-          >
-            Show Less
-          </button>
-        )}
-      </div>
-    </div>
+    </>
   );
 }

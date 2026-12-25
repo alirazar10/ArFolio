@@ -1,70 +1,34 @@
-import { generateImageUrl } from "./imageCreator";
 import { heroImage } from "@/configs/cloudinary";
+import { BASE_URL, HERO, META_TAGS, SKILLS, SOCIAL_LINKS } from "@/content";
+import { generateImageUrl } from "./imageCreator";
 
-interface StructuredDataPerson {
-  "@context": string;
-  "@type": string;
-  name: string;
-  jobTitle: string;
-  description: string;
-  url: string;
-  sameAs: string[];
-  image: string;
-  address: {
-    "@type": string;
-    addressCountry: string;
-  };
-  knowsAbout: string[];
-}
-
+/** schema.org structured data, built from the same content as the page. */
 export default function MetaTags(): React.ReactElement {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.imali.dev";
-  const imageUrl = generateImageUrl(heroImage.metaTagImage);
-
-  // Structured Data for SEO (Schema.org Person markup)
-  const structuredData: StructuredDataPerson = {
+  const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ali Reza Rezayee",
-    jobTitle: "Lead Full-Stack Software Engineer",
-    description:
-      "Lead Full-Stack Software Engineer with 9+ years of experience building and scaling production applications across FinTech, EdTech, and data-driven products.",
-    url: baseUrl,
-    sameAs: [
-      "https://github.com/alirazar10",
-      "https://www.linkedin.com/in/alireza-r10/",
-      "https://twitter.com/AlirazaR10",
-      "https://www.instagram.com/aliraza.r10/",
-      "https://www.facebook.com/aliraza.r01",
+    alternateName: HERO.name,
+    jobTitle: HERO.title,
+    description: META_TAGS.description,
+    url: BASE_URL,
+    image: generateImageUrl(heroImage.imagePublicId, 1200),
+    sameAs: Object.values(SOCIAL_LINKS).map(({ link }) => link),
+    worksFor: [
+      { "@type": "Organization", name: "FundEvolve Inc.", url: "https://fundevolve.com" },
+      { "@type": "Organization", name: "BAMAA", url: "https://bamaa.org" },
+      { "@type": "Organization", name: "Zorveen", url: "https://www.zorveen.com" },
     ],
-    image: imageUrl,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "PK",
-    },
-    knowsAbout: [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "React.js",
-      "Next.js",
-      "Node.js",
-      "Django",
-      "Laravel",
-      "TailwindCSS",
-      "PostgreSQL",
-      "MySQL",
-      "OpenAI",
-      "RAG",
-    ],
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Kateb University" },
+    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    knowsLanguage: ["fa-AF", "en", "ur", "hi", "ps"],
+    knowsAbout: SKILLS.flatMap(({ items }) => items),
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
   );
 }

@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.imali.dev";
+import { BASE_URL, CASE_STUDIES } from "@/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: BASE_URL, priority: 1 },
+    ...CASE_STUDIES.map(({ slug }) => ({
+      url: `${BASE_URL}/work/${slug}`,
+      priority: 0.8,
+    })),
   ];
 }

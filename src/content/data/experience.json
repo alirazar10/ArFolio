@@ -3,66 +3,128 @@
     "title": "Lead Software Engineer",
     "company": "FundEvolve Inc.",
     "link": "https://fundevolve.com",
-    "employment_type": "Full-time",
     "start_date": "Nov 2022",
     "end_date": "Present",
-    "location": "Ontario, Canada (Remote)",
-    "description": "Lead full-stack development of FundEvolve's core financial wellness platform, combining financial data, budgeting, financial planning, AI-powered insights, advisor collaboration, messaging, and notifications. Build complex financial workflows spanning budgeting, cash flow, net worth, assets, liabilities, investments, and goals, and contribute to Financial Path, Momentum Score, and personalized recommendation experiences that combine deterministic financial rules with LLM-generated contextual insights. Integrate financial data workflows with Plaid, Questrade, and Stripe, and contributed to specialized Django/Python AI services for financial content analysis and personalization. Improved application performance by 60%+ through architectural restructuring and technical-debt reduction, while leading and mentoring developers.",
-    "skills": ["Next.js", "React", "TypeScript", "Node.js", "Strapi", "PostgreSQL", "Tailwind CSS", "Django", "Python", "REST API", "Plaid", "Questrade", "OpenAI", "Docker"]
+    "location": "Ontario, Canada (remote, contract)",
+    "summary": "I lead full-stack development of the core product, a financial wellness platform for women in Canada.",
+    "highlights": [
+      "Mentor developers, review their work and help make architecture decisions.",
+      "Built the core financial workflows: budgeting, cash flow, net worth, investments and goals, plus the tools advisors use to review a client’s position.",
+      "Integrated bank, investment and payment data through Plaid, Questrade and Stripe.",
+      "Implemented the validation that keeps AI-written letters consistent with the figures our financial rules calculate.",
+      "Sped up data-heavy pages by optimising their calculations and data flow. The annual cash flow view loads about 75% faster, by my estimate."
+    ],
+    "skills": [
+      "Next.js",
+      "JavaScript",
+      "Node.js",
+      "Strapi",
+      "PostgreSQL",
+      "Django",
+      "FastAPI",
+      "OpenAI",
+      "Docker"
+    ]
   },
   {
-    "title": "Co-Founder & COO, Lead Engineer",
-    "company": "BAMAA — YAR Learning Platform",
+    "title": "Co-founder, COO and Lead Engineer",
+    "company": "BAMAA",
     "link": "https://bamaa.org",
-    "employment_type": "Full-time",
     "start_date": "2025",
     "end_date": "Present",
     "location": "Remote",
-    "description": "Co-founded and lead engineering for YAR, an AI-assisted learning platform built around the educational needs of Afghan students, with personalized practice, mastery tracking, progress insights, and Kankor exam preparation. Design and develop the core web application with Next.js, React, TypeScript, Tailwind CSS, React Query, and Supabase, and built the integration layer connecting the platform to Python/FastAPI and Lambda-based AI/ML services. Built AI-assisted learning workflows including handwritten-solution OCR extraction, AI-driven mistake analysis, question explanation generation, and mastery-based recommendations, plus a localized experience aligned with Afghan curriculum structures, including Dari/Persian localization.",
-    "skills": ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Query", "Supabase", "REST API", "Python", "FastAPI", "AWS Lambda"]
+    "summary": "I co-founded BAMAA and lead engineering for YAR, an AI-assisted learning platform built around the Afghan curriculum.",
+    "highlights": [
+      "Lead development of the web app: practice, exams, Kankor simulations and progress tracking.",
+      "Build the integration layer between the app and its machine-learning services on FastAPI and AWS Lambda.",
+      "Develop AI workflows that read a student’s handwritten solution, find the mistake and explain it."
+    ],
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "React Query",
+      "FastAPI",
+      "AWS Lambda"
+    ]
   },
   {
-    "title": "Data Analyst",
-    "company": "Mustafa Group",
-    "link": false,
-    "employment_type": "Full-time",
-    "start_date": "Apr 2021",
-    "end_date": "Sep 2021",
-    "location": "Kabul, Afghanistan",
-    "description": "Scraped, cleaned, analyzed, and visualized business data using Python, Tableau, and Octoparse to support reporting and decision-making. Built and maintained structured databases and data workflows for insights and reporting. Developed and customized an e-commerce platform using WordPress, including CMS functionality and performance improvements.",
-    "skills": ["Python", "Tableau", "Octoparse", "WordPress", "MySQL"]
+    "title": "Senior Software Engineer",
+    "company": "Zorveen",
+    "link": "https://www.zorveen.com",
+    "start_date": "2022",
+    "end_date": "Present",
+    "location": "Sydney, Australia (remote, project by project)",
+    "summary": "I’m on the core team of this software startup, a small group of senior engineers building web, mobile and AI products for clients around the world. Its founder and I had been working together for years before it had a name.",
+    "highlights": [
+      "Build across web, mobile and backend, from the first commit to production.",
+      "Worked on the design and responsive layout of LeadHound, a sales platform for car dealerships.",
+      "Fixed issues on EmmaFrazier Physio & Pilates, which offers physiotherapy-led classes on demand and live.",
+      "Also worked on FundEvolve and other client projects."
+    ],
+    "skills": []
   },
   {
     "title": "Web Developer",
     "company": "Reliance Power Group",
-    "link": false,
-    "employment_type": "Full-time",
+    "link": null,
     "start_date": "Jun 2021",
     "end_date": "Oct 2021",
     "location": "Kabul, Afghanistan",
-    "description": "Developed an internal management information system using Flask, MySQL, JavaScript, and Bootstrap, focusing on data integrity, maintainability, and scalability. Gathered client requirements, participated in testing and debugging, and supported team members throughout development and delivery.",
-    "skills": ["Python", "Flask", "JavaScript", "MySQL", "Bootstrap", "GitHub"]
+    "summary": "Developed an internal management information system, from gathering requirements to testing and delivery.",
+    "highlights": [],
+    "skills": [
+      "Python",
+      "Flask",
+      "MySQL",
+      "Bootstrap"
+    ]
+  },
+  {
+    "title": "Data Analyst",
+    "company": "Mustafa Group",
+    "link": null,
+    "start_date": "Apr 2021",
+    "end_date": "Sep 2021",
+    "location": "Kabul, Afghanistan",
+    "summary": "Collected, cleaned and visualised business data for reporting, and developed the company’s online shop.",
+    "highlights": [],
+    "skills": [
+      "Python",
+      "Tableau",
+      "Octoparse",
+      "WordPress"
+    ]
   },
   {
     "title": "Web Developer",
     "company": "Kateb University",
-    "link": false,
-    "employment_type": "Full-time",
+    "link": null,
     "start_date": "Jul 2016",
     "end_date": "Nov 2019",
     "location": "Kabul, Afghanistan",
-    "description": "Led development and maintenance of university management systems and websites using PHP, Laravel, JavaScript, and MySQL. Translated UI designs and business requirements into responsive web applications, managed deployments, and supervised junior developers through task allocation, testing, debugging, and documentation.",
-    "skills": ["PHP", "Laravel", "JavaScript", "Bootstrap", "MySQL", "GitHub"]
+    "summary": "Led development of the university’s management systems and websites, and supervised junior developers.",
+    "highlights": [],
+    "skills": [
+      "PHP",
+      "Laravel",
+      "JavaScript",
+      "MySQL"
+    ]
   },
   {
-    "title": "Co-organizer / Lead Web Developer",
-    "company": "ICPC Kabul Asia Regional & National Contests",
-    "link": false,
-    "employment_type": "Volunteer",
+    "title": "Co-organizer and Lead Web Developer",
+    "company": "ICPC Kabul programming contests",
+    "link": null,
     "start_date": "2017",
     "end_date": "2019",
-    "location": "Kabul, Afghanistan",
-    "description": "Managed technical infrastructure and official websites for multiple programming competitions and related events. Coordinated IT logistics and supported programming training and ACM/ICPC bootcamp sessions for aspiring software engineers.",
-    "skills": ["Network Switches", "PHP", "JavaScript", "HTML", "Web Infrastructure"]
+    "location": "Kabul, Afghanistan (volunteer)",
+    "summary": "Ran the websites and technical infrastructure for the national and regional contests, and supported training bootcamps.",
+    "highlights": [],
+    "skills": [
+      "PHP",
+      "JavaScript",
+      "Networking"
+    ]
   }
 ]

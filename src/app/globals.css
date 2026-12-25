@@ -1,94 +1,326 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@theme {
-  --color-primary: #0B0C0F;
-  --color-secondary: #15171C;
-  --color-accent: #E8A33D;
-  --color-dark-accent: #08090B;
-  /* Graphite neutrals - page background & primary text */
-  --color-primary-50: #F6F6F5;
-  --color-primary-100: #E7E7E5;
-  --color-primary-200: #C9CAC7;
-  --color-primary-300: #9C9E9B;
-  --color-primary-400: #6B6E6F;
-  --color-primary-500: #0B0C0F;
-  --color-primary-600: #0A0B0D;
-  --color-primary-700: #08090B;
-  --color-primary-800: #060607;
-  --color-primary-900: #030304;
-  /* Slightly lighter graphite - cards, surfaces, form fields */
-  --color-secondary-50: #F3F3F2;
-  --color-secondary-100: #E5E5E4;
-  --color-secondary-200: #C6C7C7;
-  --color-secondary-300: #9FA1A1;
-  --color-secondary-400: #6E7071;
-  --color-secondary-500: #15171C;
-  --color-secondary-600: #1B1E24;
-  --color-secondary-700: #101216;
-  --color-secondary-800: #0D0E11;
-  --color-secondary-900: #08090B;
-  /* Warm amber accent */
-  --color-accent-50: #FDF6EA;
-  --color-accent-100: #FBEDD3;
-  --color-accent-200: #F5D9A0;
-  --color-accent-300: #EFC46D;
-  --color-accent-400: #ECB556;
-  --color-accent-500: #E8A33D;
-  --color-accent-600: #C98526;
-  --color-accent-700: #96631D;
-  --color-accent-800: #644314;
-  --color-accent-900: #33220A;
-  /* Deepest neutral - nav surfaces & overlays */
-  --color-dark-accent-50: #F2F2F2;
-  --color-dark-accent-100: #E1E1E1;
-  --color-dark-accent-200: #BFBFBF;
-  --color-dark-accent-300: #969696;
-  --color-dark-accent-400: #616161;
-  --color-dark-accent-500: #08090B;
-  --color-dark-accent-600: #07080A;
-  --color-dark-accent-700: #050506;
-  --color-dark-accent-800: #030304;
-  --color-dark-accent-900: #010102;
-  --shadow-primary: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  --shadow-primary-lg: 10px 20px 8px rgba(0, 0, 0, 0.50);
-  --background-image-background: url('/assets/images/4E6A5969.jpeg');
-  --breakpoint-lg: 992px;
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, "Courier New", monospace;
+/*
+ * The site is one long rug. Every area lies on a `ground-*`: a dyed wool colour
+ * that sets the tokens below for everything inside it. The yarns themselves are
+ * in src/utils/weave.ts; keep the page colours here in step with them.
+ */
+:root {
+  --cord-width: 6px;
+  --cord-repeat: 12px;
+  --thread-width: 6px;
+  @media (width >= 48rem) {
+    --cord-width: 10px;
+    --cord-repeat: 20px;
+    --thread-width: 8px;
+  }
+  /* Faint knots, so plain areas still look like wool. */
+  --wool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0l3 1.7V6L0 4.3z' fill='%23fff' fill-opacity='.05'/%3E%3Cpath d='M6 0L3 1.7V6l3-1.7z' fill='%23000' fill-opacity='.08'/%3E%3C/svg%3E");
+}
+:root,
+.ground-madder {
+  color-scheme: dark;
+  --page: #951426;
+  --surface: #6d0f1f;
+  --ink: #fdf3df;
+  --muted: #f3cdbd;
+  --line: #b8505a;
+  --action: #ffcb5a;
+  --field: #b87a78;
+}
+.ground-indigo {
+  --page: #1a2558;
+  --surface: #111a43;
+  --ink: #f8f0de;
+  --muted: #bfc7ea;
+  --line: #46549a;
+  --action: #ffcb5a;
+}
+.ground-green {
+  --page: #0f4a43;
+  --surface: #0a3833;
+  --ink: #f8f0de;
+  --muted: #b9dbd2;
+  --line: #35796d;
+  --action: #ffcb5a;
+}
+.ground-plum {
+  --page: #4b1244;
+  --surface: #370c32;
+  --ink: #fbefe2;
+  --muted: #e2bfd9;
+  --line: #85417c;
+  --action: #ffcb5a;
+}
+.ground-walnut {
+  --page: #4d2c1b;
+  --surface: #381f12;
+  --ink: #faf0df;
+  --muted: #e2c5a8;
+  --line: #86583c;
+  --action: #ffcb5a;
+}
+.ground-lapis {
+  --page: #11566b;
+  --surface: #0b4152;
+  --ink: #f8f0de;
+  --muted: #bfe0ea;
+  --line: #3f879c;
+  --action: #ffcb5a;
+}
+.ground-saffron {
+  color-scheme: light;
+  --page: #eba52f;
+  --surface: #f6bd58;
+  --ink: #2b0a12;
+  --muted: #572111;
+  --line: #b06c12;
+  --action: #760c1f;
+}
+.ground-madder,
+.ground-indigo,
+.ground-green,
+.ground-plum,
+.ground-walnut,
+.ground-lapis,
+.ground-saffron {
+  background-color: var(--page);
+  background-image: var(--wool);
+  color: var(--ink);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-action: var(--action);
+  --color-share-1: #ffcb5a;
+  --color-share-2: #f08d7c;
+  --color-share-3: #8cc4ee;
+  --color-field: var(--field);
+  --color-night: #16090f;
+  --color-saffron: #eba52f;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lalezar), ui-sans-serif, system-ui, sans-serif;
+  /* Rugs have square corners. */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  /* In rem like the other breakpoints, or Tailwind sorts it before them. */
+  --breakpoint-lg: 62rem;
 }
 
 @layer base {
-  html,
-  body {
-    font-family: var(--font-sans);
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   body {
-    overflow-y: overlay;
+    background: #16090f;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
-  body::-webkit-scrollbar {
-    width: 14px;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    /* Lalezar has one, already heavy, weight. */
+    font-weight: 400;
+    text-wrap: balance;
   }
-
-  body::-webkit-scrollbar-thumb {
-    height: 40px;
-    -webkit-border-radius: 7px;
-    -moz-border-radius: 7px;
-    border-radius: 7px;
-    border: 4px solid transparent;
-    background-clip: content-box;
-    background-color: #E8A33D;
-    transition: background-color 0.3s ease;
+  p {
+    text-wrap: pretty;
   }
-
-  body::-webkit-scrollbar-thumb:hover {
-    background-color: #ECB556;
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
   }
-
-  body::-webkit-scrollbar-track {
-    width: 0px;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
   }
 }
-.transition-height {
-  transition-property: height;
+
+/* Letter-spacing breaks the joins between Arabic-script letters. */
+@layer utilities {
+  :lang(fa),
+  :lang(ps) {
+    letter-spacing: 0;
+  }
+}
+
+/* Lays knots, 6px each, over whatever colours are inside. */
+@utility knotted {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--knots) 0 0 / 24px 24px;
+    pointer-events: none;
+  }
+}
+
+/* Range input: two rows of knots, `--fill` of them in the current text colour.
+   The handle stays smooth so it still looks like something to drag. */
+@utility slider {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  --track: var(--knots) 0 0 / 24px 24px,
+    linear-gradient(currentColor, currentColor) 0 / var(--fill) 100% no-repeat
+    var(--line);
+  &::-webkit-slider-runnable-track {
+    height: 12px;
+    background: var(--track);
+  }
+  &::-moz-range-track {
+    height: 12px;
+    background: var(--track);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: -5px;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 1.5px currentColor;
+  }
+  &::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 1.5px currentColor;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 1.875rem;
+  @media (width >= 48rem) {
+    padding-inline: 6rem;
+  }
+}
+
+@utility section-title {
+  font-size: clamp(3rem, 1.8rem + 5vw, 6.5rem);
+  line-height: 0.95;
+}
+
+/*
+ * The woven border around the whole page. It is one frame, so its lines turn the
+ * corners as on a carpet, and `round` fits whole motifs along every side. The
+ * patterns are set inline by the layout, at 8px a knot (see `KNOT`), which is what
+ * the slices count in.
+ */
+@utility rug {
+  position: relative;
+  padding-block: 12px;
+  @media (width >= 48rem) {
+    padding-block: 56px;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border: 12px solid transparent;
+    border-image: var(--guard) 32 / 12px round;
+    pointer-events: none;
+    @media (width >= 48rem) {
+      border-width: 56px;
+      border-image: var(--border) 112 / 56px round;
+    }
+  }
+}
+
+/*
+ * A striped cord, two knots wide. `cord` is a line of it; `corded` puts one
+ * above and to the right of a card, in a grid whose gap is `--cord-width`.
+ */
+@utility cord {
+  height: var(--cord-width);
+  background: var(--cord) 0 0 / var(--cord-repeat) var(--cord-repeat) round no-repeat;
+}
+
+@utility corded {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background: var(--cord) 0 0 / var(--cord-repeat) var(--cord-repeat);
+  }
+  &::before {
+    inset: calc(var(--cord-width) * -1) calc(var(--cord-width) * -1) auto 0;
+    height: var(--cord-width);
+    background-repeat: round no-repeat;
+  }
+  &::after {
+    inset: 0 calc(var(--cord-width) * -1) 0 auto;
+    width: var(--cord-width);
+    background-repeat: no-repeat round;
+  }
+}
+
+/* A quiet cord in the ground's own colour, for rules inside a section. */
+@utility thread {
+  height: var(--thread-width);
+  background: var(--thread) 0 0 / calc(var(--thread-width) * 2) calc(var(--thread-width) * 2) round no-repeat var(--line);
+}
+
+/* The same cord along the top of an element. */
+@utility threaded {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    @apply thread;
+  }
+}
+
+@utility guard-line {
+  height: 24px;
+  background: var(--hooks) 0 0 / 30px 24px round no-repeat;
+}
+
+@utility woven-frame {
+  border: 12px solid transparent;
+  border-image: var(--guard) 32 / 12px round;
+}
+
+/* Two rows of gold knots around a picture or panel. */
+@utility gold-frame {
+  border: 10px solid transparent;
+  border-image: var(--gold) 16 / 10px round;
+  @media (width < 48rem) {
+    border-width: 6px;
+    border-image-width: 6px;
+  }
+}
+
+@utility text-link {
+  color: var(--action);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }

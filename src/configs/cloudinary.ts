@@ -12,9 +12,10 @@ export const heroImage: HeroImage = {
   metaTagImage: "portfolio/home_page_e3ajei",
 };
 
-// Create a Cloudinary instance and set your cloud name.
+// The cloud name is public: it is part of every image address. The default keeps
+// the portrait working on deployments that don't set the variable.
 export const cld = new Cloudinary({
   cloud: {
-    cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_NAME || "arfolio",
+    cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_NAME || "da64pikea",
   },
 });

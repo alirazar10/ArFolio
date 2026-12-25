@@ -1,47 +1,59 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { CONTACT_EMAIL } from "@/content";
 import {
   ContactNotificationEmail,
   contactNotificationText,
 } from "@/emails/contact-notification";
 
-const CONTACT_EMAIL = "aliraza.r10@gmail.com";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_LENGTH = { name: 100, email: 254, message: 5000 } as const;
 
-interface ContactPayload {
-  name?: string;
-  email?: string;
-  message?: string;
-}
+const fail = (error: string, status: number) =>
+  NextResponse.json({ error }, { status });
+
+const readField = (body: Record<string, unknown>, key: string): string =>
+  typeof body[key] === "string" ? body[key].trim() : "";
 
 export async function POST(request: Request) {
-  const { name, email, message } = (await request.json()) as ContactPayload;
-
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
-    return NextResponse.json(
-      { error: "Name, email, and message are all required." },
-      { status: 400 }
-    );
+  const body: unknown = await request.json().catch(() => null);
+  if (typeof body !== "object" || body === null) {
+    return fail("The message could not be read. Reload the page and try again.", 400);
   }
 
-  if (!EMAIL_PATTERN.test(email)) {
-    return NextResponse.json(
-      { error: "Please provide a valid email address." },
-      { status: 400 }
-    );
+  const fields = body as Record<string, unknown>;
+
+  // Honeypot: people never see this field. Answer as if it worked.
+  if (readField(fields, "website")) {
+    return NextResponse.json({ success: true });
   }
+
+  // Line breaks in a name would end up in the email's subject header.
+  const name = readField(fields, "name").replace(/\s+/g, " ");
+  const email = readField(fields, "email");
+  const message = readField(fields, "message");
+
+  if (!name || !email || !message) {
+    return fail("Fill in your name, email and message.", 400);
+  }
+  if (email.length > MAX_LENGTH.email || !EMAIL_PATTERN.test(email)) {
+    return fail("Check your email address. It should look like name@example.com.", 400);
+  }
+  if (name.length > MAX_LENGTH.name) {
+    return fail(`Shorten your name to ${MAX_LENGTH.name} characters.`, 400);
+  }
+  if (message.length > MAX_LENGTH.message) {
+    return fail(`Shorten your message to ${MAX_LENGTH.message} characters.`, 400);
+  }
+
+  const notSent = `Your message wasn't sent. Email ${CONTACT_EMAIL} instead.`;
 
   if (!process.env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not configured");
-    return NextResponse.json(
-      { error: "Contact form is not configured. Please email directly instead." },
-      { status: 500 }
-    );
+    return fail(notSent, 500);
   }
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
-  const { error } = await resend.emails.send({
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: "ArFolio Contact <onboarding@resend.dev>",
     to: [CONTACT_EMAIL],
     replyTo: email,
@@ -52,10 +64,7 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("Resend send failed:", error);
-    return NextResponse.json(
-      { error: "Failed to send your message. Please try again or email directly." },
-      { status: 502 }
-    );
+    return fail(notSent, 502);
   }
 
   return NextResponse.json({ success: true });
