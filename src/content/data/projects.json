@@ -174,7 +174,7 @@
     ],
     "title": "YAR",
     "date": "2025 – present",
-    "description": "An AI-assisted learning platform for Afghan students. It picks each student’s next question, explains their mistakes and prepares them for the Kankor, the university entrance exam.",
+    "description": "An AI-assisted learning platform for Afghan students. It adapts practice to each student’s progress, explains their mistakes and prepares them for the Kankor, Afghanistan’s university entrance exam.",
     "technologies": [
       "Next.js",
       "TypeScript",
@@ -339,7 +339,7 @@
     ],
     "title": "Setaragan Zirak School",
     "date": "2025 – 2026",
-    "description": "Website for a private school in Kabul, with an admin panel where staff manage teachers, students, news, admissions and donations.",
+    "description": "A website for a private school in Kabul, with an admin panel where staff manage teachers, students, news, admissions and donations.",
     "technologies": [
       "Next.js",
       "TypeScript",
@@ -380,7 +380,7 @@
     ],
     "title": "Saraya",
     "date": "2026",
-    "description": "An online shop for a handmade jewellery brand in Kabul. Customers fill a bag and send the order over WhatsApp, then pay on delivery.",
+    "description": "An online shop for a handmade jewellery brand in Kabul. Customers choose their pieces, order over WhatsApp and pay on delivery.",
     "technologies": [
       "Next.js",
       "TypeScript",

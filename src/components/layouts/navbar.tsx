@@ -62,7 +62,7 @@ export default function Navbar(): React.ReactElement {
           id="menu"
           className={`${
             open ? "flex" : "hidden"
-          } absolute inset-x-0 top-16 flex-col border-b-4 border-saffron bg-night px-[1.875rem] pb-5 pt-2 shadow-2xl md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          } absolute inset-x-0 top-16 flex-col bg-night px-[1.875rem] pb-7 pt-2 shadow-2xl md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:p-0 md:shadow-none`}
         >
           {MENU_ITEM.map(({ label, value }) => (
             <li key={value}>
@@ -76,6 +76,7 @@ export default function Navbar(): React.ReactElement {
               </Link>
             </li>
           ))}
+          <li aria-hidden className="cord absolute inset-x-0 bottom-0 md:hidden" />
         </ul>
       </nav>
     </header>

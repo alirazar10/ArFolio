@@ -401,6 +401,9 @@ export function toSvg(grid: Grid): string {
 /** Pixels per knot in the images below, enough to show the strands clearly. */
 const KNOT = 8;
 
+/** The shading of one knot, as a pattern to lay over any yarn. */
+const STRANDS = `<pattern id="k" width="1" height="1" patternUnits="userSpaceOnUse"><path fill-opacity=".32" d="M0 0L.5 .28L1 0zM0 .66L.5 1L1 .66V1H0z"/><path fill="#fff" fill-opacity=".08" d="M0 0L.5 .28V1L0 .66z"/><path fill-opacity=".06" d="M1 0L.5 .28V1L1 .66z"/></pattern>`;
+
 /**
  * Like `toSvg`, with every knot showing its two slanted strands, as loom.ts draws
  * them: light on the left, darker on the right, and shadow in between.
@@ -408,7 +411,7 @@ const KNOT = 8;
 function toKnots(grid: Grid): string {
   const { width, height } = grid;
   const flat = toSvg(grid).replace(/^<svg[^>]*>|<\/svg>$/g, "");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width * KNOT}" height="${height * KNOT}" viewBox="0 0 ${width} ${height}"><pattern id="k" width="1" height="1" patternUnits="userSpaceOnUse"><path fill-opacity=".32" d="M0 0L.5 .28L1 0zM0 .66L.5 1L1 .66V1H0z"/><path fill="#fff" fill-opacity=".08" d="M0 0L.5 .28V1L0 .66z"/><path fill-opacity=".06" d="M1 0L.5 .28V1L1 .66z"/></pattern><g shape-rendering="crispEdges">${flat}</g><path fill="url(#k)" d="M0 0h${width}v${height}H0z"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width * KNOT}" height="${height * KNOT}" viewBox="0 0 ${width} ${height}">${STRANDS}<g shape-rendering="crispEdges">${flat}</g><path fill="url(#k)" d="M0 0h${width}v${height}H0z"/></svg>`;
 }
 
 export const svgUrl = (svg: string): string =>
@@ -556,9 +559,23 @@ function cordTile(): Grid {
   return g;
 }
 
+/**
+ * A thin cord whose second yarn is left clear, so it takes the `line` colour of
+ * whatever ground it lies on.
+ */
+function threadTile(): string {
+  const size = 4;
+  let wool = "";
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) if ((x + y) % 4 > 1) wool += `M${x} ${y}h1v1h-1z`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size * KNOT}" height="${size * KNOT}" viewBox="0 0 ${size} ${size}">${STRANDS}<path fill="${YARN.wool}" fill-opacity=".8" shape-rendering="crispEdges" d="${wool}"/><path fill="url(#k)" d="M0 0h${size}v${size}H0z"/></svg>`;
+}
+
 export const BORDER = svgUrl(toKnots(mainBorder()));
 export const GUARD = svgUrl(toKnots(guardBorder()));
 /** Plain gold knots, for framing pictures. */
 export const GOLD = svgUrl(toKnots(new Grid(6, 6, "saffron")));
 export const CORD = svgUrl(toKnots(cordTile()));
+export const THREAD = svgUrl(threadTile());
 export const HOOKS = svgUrl(toKnots(hookTile()));

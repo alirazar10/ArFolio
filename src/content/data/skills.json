@@ -14,8 +14,9 @@
     "items": [
       "React",
       "Next.js",
-      "React Native",
+      "React Query",
       "Tailwind CSS",
+      "React Native",
       "Flutter"
     ]
   },
@@ -23,9 +24,10 @@
     "group": "Backend",
     "items": [
       "Node.js",
+      "FastAPI",
       "Strapi",
+      "Supabase",
       "Django",
-      "Django REST Framework",
       "Laravel",
       "Flask"
     ]
@@ -34,7 +36,6 @@
     "group": "Data",
     "items": [
       "PostgreSQL",
-      "Supabase",
       "MySQL",
       "MS SQL Server",
       "Tableau"
@@ -56,6 +57,7 @@
       "Questrade",
       "Stripe",
       "Sanity",
+      "AWS Lambda",
       "Docker",
       "Git",
       "Vercel"

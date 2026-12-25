@@ -55,8 +55,8 @@ export default function Contact(): React.ReactElement {
       <div>
         <h2 className="section-title">Tell me what you&rsquo;re building</h2>
         <p className="mt-5 max-w-md text-lg text-muted">
-          I&rsquo;m open to full-time roles and freelance projects. Write here
-          or email me directly. If you&rsquo;re nearby, the coffee is on me.
+          I&rsquo;m open to full-time roles and freelance projects. Use the
+          form or email me directly. If you&rsquo;re nearby, the coffee is on me.
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
@@ -114,7 +114,7 @@ export default function Contact(): React.ReactElement {
         </button>
         <div aria-live="polite">
           {status === "error" && (
-            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 border-l-4 border-saffron pl-4">{errorMessage}</p>
+            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 gold-frame p-4">{errorMessage}</p>
           )}
         </div>
       </form>
