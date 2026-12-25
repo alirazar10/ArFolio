@@ -26,8 +26,8 @@ export default function BillSplitter(): React.ReactElement {
     setUsage((current) => current.map((kwh, i) => (i === index ? value : kwh)));
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 text-ink sm:p-7">
-      <h3 className="text-lg font-semibold">
+    <div className="rounded-2xl border-4 border-line bg-surface p-5 text-ink sm:p-7">
+      <h3 className="text-2xl">
         Split a {formatAfn(BILL)} AFN electricity bill
       </h3>
       <p className="mt-1 text-base text-muted">
@@ -52,7 +52,7 @@ export default function BillSplitter(): React.ReactElement {
                 <span className="font-semibold">Unit {index + 1}</span>{" "}
                 <span className="text-muted">{kwh} kWh</span>
               </label>
-              <span className="font-display font-medium tabular-nums">
+              <span className="font-semibold tabular-nums">
                 {formatAfn(shares[index])}
               </span>
             </div>
@@ -75,7 +75,7 @@ export default function BillSplitter(): React.ReactElement {
       <div className="mt-4 border-t-2 border-ink pt-3">
         <p className="flex items-baseline justify-between gap-3">
           <span className="font-semibold">Total collected</span>
-          <span className="font-display text-xl font-semibold tabular-nums">
+          <span className="text-xl font-bold tabular-nums">
             {formatAfn(collected)}
           </span>
         </p>

@@ -11,7 +11,7 @@ export default function SocialLinks({ className = "" }: { className?: string }):
             <a
               href={link}
               aria-label={`Ali Reza on ${label}`}
-              className="grid size-11 place-items-center text-on-field-muted transition-colors hover:text-pyrite"
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-action"
             >
               <Icon size={22} />
             </a>

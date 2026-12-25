@@ -6,12 +6,12 @@
     "start_date": "Nov 2022",
     "end_date": "Present",
     "location": "Ontario, Canada (remote)",
-    "summary": "I lead full-stack development of the core product, a financial wellness platform that combines budgeting, planning and advisor collaboration.",
+    "summary": "I lead full-stack development of the core product, a financial wellness platform for women in Canada.",
     "highlights": [
-      "Reduced unnecessary re-renders and sped up key pages by restructuring shared state and paying down technical debt.",
+      "Made the heaviest pages faster by reworking their calculations and how they share data.",
       "Built workflows for budgeting, cash flow, net worth, investments and goals, and the tools financial advisors use to review a client’s position.",
       "Connected bank, investment and payment data through Plaid, Questrade and Stripe.",
-      "Contributed to recommendations that pair fixed financial rules with insights written by a language model.",
+      "Built the checks that hold AI-written letters to the figures our financial rules produced.",
       "Mentor developers, review their work and help make architecture decisions."
     ],
     "skills": [

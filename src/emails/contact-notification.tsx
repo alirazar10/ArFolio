@@ -23,11 +23,11 @@ const colors = {
   bg: "#F3F3F2",
   card: "#FFFFFF",
   border: "#E5E5E4",
-  headerBg: "#1c3188",
+  headerBg: "#951426",
   ink: "#0B0C0F",
   muted: "#6E7071",
-  accent: "#f2c14e",
-  accentInk: "#131a3a",
+  accent: "#eba52f",
+  accentInk: "#2b0a12",
   messageBg: "#F6F6F5",
 };
 

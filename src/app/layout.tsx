@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import { Atkinson_Hyperlegible_Next, Readex_Pro } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Lalezar } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Layout from "@/components/layouts/layout";
@@ -16,10 +16,11 @@ const bodyFont = Atkinson_Hyperlegible_Next({
   fallback: ["Verdana", "sans-serif"],
 });
 
-// Readex Pro covers Latin and Arabic script, so Dari names match the headings.
-const displayFont = Readex_Pro({
+// Lalezar comes from Persian film posters and covers Latin and Arabic script.
+const displayFont = Lalezar({
+  weight: "400",
   subsets: ["latin", "arabic"],
-  variable: "--font-readex",
+  variable: "--font-lalezar",
 });
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1c3188",
+  themeColor: "#16090f",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

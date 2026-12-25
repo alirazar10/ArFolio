@@ -24,7 +24,7 @@ Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEX
 
 **Pages.** `src/app/page.tsx` composes the homepage sections (Hero, Work, Experience, About, Contact). `src/app/work/[slug]/page.tsx` renders a case study for each project that has a `slug`. Section `id`s in `page.tsx` must match `value` in `src/content/data/nav.json`; the navbar highlights whichever `main > section[id]` is mid-screen.
 
-**Content.** All copy lives in `src/content/data/*.json`, typed and exported by `src/content/index.ts`. A project becomes a case study when it has `slug`, `image`, `image_alt` and `role`; `featured: true` shows it large at the top of Work. Without those fields it appears in the "Smaller and earlier projects" list. If it also has a `github_link`, only its name is shown there, as a link. `image_caption` appears under the case study's main image. The page, sitemap entry and share image follow automatically. Screenshots are 1440x900 WebP files in `public/work/`.
+**Content.** All copy lives in `src/content/data/*.json`, typed and exported by `src/content/index.ts`. A project becomes a case study when it has `slug`, `image`, `image_alt` and `role`; `featured: true` shows it large at the top of Work. Without those fields it appears in the "Smaller and earlier projects" list. If it also has a `github_link`, only its name is shown there, as a link. `image_caption` appears under the case study's main image. The page, sitemap entry and share image follow automatically. Main screenshots are WebP files in `public/work/`, exactly 16:10 so the homepage panels show all of them, at least 1440x900, and plain app screens without a drawn browser window.
 
 **Case study sections.** A section can carry an `image` or `demo: "bill-splitter"`. The splitter (`src/components/libs/billSplitter.tsx`) uses `src/utils/allocate.ts`, largest-remainder allocation in integer minor units; its shares must always sum to the bill exactly.
 
@@ -38,12 +38,20 @@ Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEX
 
 ## Styling
 
-- Tokens are in `src/app/globals.css`. `page`, `surface`, `ink`, `muted`, `line`, `action` switch with the system theme through `light-dark()`. `field`, `on-field` and `pyrite` are for the solid blue areas and don't change; put `on-field` on their container so focus rings stay visible.
-- Readex Pro (`font-display`) covers Latin and Arabic script. Mark Dari and Pashto text with `lang` so letter-spacing is reset; it breaks joined letters.
+The site is one long Afghan rug: one woven border frames the page, each section lies on its own dyed colour, and the page ends in a fringe.
+
+- **Patterns** are plain data in `src/utils/weave.ts`. The server turns them into SVG tiles (borders, section edges, share images) and `src/utils/loom.ts` knots them on a canvas, where they weave in and brush under the pointer. Homepage panels then part to show the product, keeping the rug’s border as a frame.
+- **Adding a case study:** give its slug a `ground` and a `motif` in `PATTERNS` (`weave.ts`). Without one it gets a plain medallion on madder. Motifs are drawn around a centre and should stay within about 72 by 58 knots.
+- **Grounds.** `ground-*` classes in `globals.css` set `page`, `surface`, `ink`, `muted`, `line` and `action` for everything inside them. There is no separate dark theme. Keep these colours in step with `YARN` in `weave.ts`.
+- **Hero.** The `h1` is real text; `wovenHeadline.tsx` reads where the browser placed each `data-word` and knots it over the top. Words marked `data-total` get the double rule bookkeepers put under a total. Text marked `data-quiet` lies straight on the carpet: motifs avoid it and the wool thins out around it. Don't put it in a box.
+- **Borders** must turn their corners in one piece, as on a real carpet. `borderFrame` (`weave.ts`) draws a border as a single image for CSS `border-image`, and `round` keeps every motif whole.
+- **Fonts.** Lalezar (`font-display`) covers Latin and Arabic script and has one weight, so don't add `font-semibold` to it. Mark Dari and Pashto text with `lang`.
+- With reduced motion, everything appears already woven and nothing animates.
 - Keep breakpoints in rem. Mixing units makes Tailwind sort them wrongly.
 
 ## Gotchas
 
+- To test on a real phone, open `http://<this computer's 192.168.x.x address>:<port>`. `allowedDevOrigins` in `next.config.js` allows it; without that, the dev server refuses to send scripts and nothing animates.
 - typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`.
 - React Compiler is on; skip manual `useMemo`/`useCallback`.
 - `@/*` maps to `src/*`.

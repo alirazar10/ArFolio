@@ -9,7 +9,7 @@ export default function About(): React.ReactElement {
     <>
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-20">
         <div>
-          <h2 className="section-title max-w-2xl">{ABOUT.heading}</h2>
+          <h2 className="section-title max-w-3xl">{ABOUT.heading}</h2>
           <div className="mt-8 max-w-[42rem] space-y-5 text-lg">
             {ABOUT.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -20,14 +20,16 @@ export default function About(): React.ReactElement {
           </a>
         </div>
         <div>
-          <Image
-            src={generateImageUrl(heroImage.imagePublicId, 1200)}
-            width={704}
-            height={792}
-            sizes="(min-width: 992px) 352px, 100vw"
-            alt="Ali Reza sitting at a desk in a computer lab, chin resting on one hand"
-            className="aspect-[8/9] w-full rounded-xl object-cover object-[52%_50%] max-lg:max-w-sm"
-          />
+          <div className="woven-frame max-lg:max-w-sm">
+            <Image
+              src={generateImageUrl(heroImage.imagePublicId, 1200)}
+              width={704}
+              height={792}
+              sizes="(min-width: 992px) 352px, 100vw"
+              alt="Ali Reza sitting at a desk in a computer lab, chin resting on one hand"
+              className="aspect-[8/9] w-full object-cover object-[52%_50%]"
+            />
+          </div>
           <dl className="mt-6 space-y-4 text-base">
             <div>
               <dt className="text-muted">Based in</dt>
@@ -38,13 +40,27 @@ export default function About(): React.ReactElement {
               <dd>{ABOUT.education}</dd>
             </div>
             <div>
+              <dt className="text-muted">Wove</dt>
+              {ABOUT.weaves.map(({ name, native }) => (
+                <dd key={name}>
+                  {name}
+                  <span lang="fa-AF" className="ms-2 text-muted">
+                    {native}
+                  </span>
+                </dd>
+              ))}
+            </div>
+            <div>
               <dt className="text-muted">Speaks</dt>
               {ABOUT.languages.map((language) => (
                 <dd key={language.name} className="flex justify-between gap-4">
                   <span>
                     {language.name}
                     {language.native && (
-                      <span lang={language.name === "Pashto" ? "ps" : "fa-AF"} className="ms-2 font-display text-muted">
+                      <span
+                        lang={language.name === "Pashto" ? "ps" : "fa-AF"}
+                        className="ms-2 text-muted"
+                      >
                         {language.native}
                       </span>
                     )}

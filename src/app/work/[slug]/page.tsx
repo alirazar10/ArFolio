@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BillSplitter from "@/components/libs/billSplitter";
+import Screenshot from "@/components/libs/screenshot";
+import Teeth from "@/components/libs/teeth";
+import WovenPanel from "@/components/libs/wovenPanel";
 import { CASE_STUDIES, CONTACT_EMAIL } from "@/content";
+import { groundOf } from "@/utils/weave";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,42 +42,34 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
 
   return (
-    <article>
-      <header className="on-field bg-field pb-40 text-on-field md:pb-56">
-        <div className="shell pt-10 lg:pt-16">
-          <Link
-            href="/#work"
-            className="text-on-field-muted underline underline-offset-4 hover:text-on-field"
-          >
+    <article className={`ground-${groundOf(project.slug)}`}>
+      <header className="shell grid items-center gap-x-14 gap-y-7 pb-10 pt-8 lg:grid-cols-[1.25fr_1fr] lg:pb-20 lg:pt-14">
+        <div className="min-w-0">
+          <Link href="/#work" className="text-link">
             All work
           </Link>
-          <h1 className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-5xl font-semibold tracking-tight md:text-7xl">
+          <h1 className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[clamp(2.75rem,1.5rem+5.2vw,7rem)] leading-[0.9]">
             {project.title}
             {project.native_title && (
-              <span
-                lang="fa-AF"
-                dir="rtl"
-                className="text-3xl font-normal text-pyrite md:text-5xl"
-              >
+              <span lang="fa-AF" dir="rtl" className="text-[0.65em] text-action">
                 {project.native_title}
               </span>
             )}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-on-field-muted md:text-xl">
-            {project.description}
-          </p>
+          <p className="mt-6 max-w-2xl text-lg md:text-xl">{project.description}</p>
         </div>
+        <WovenPanel slug={project.slug} className="aspect-[4/3] w-44 sm:w-72 lg:w-full" />
       </header>
 
       <div className="shell">
-        <Image
+        <Screenshot
           src={project.image}
           alt={project.image_alt}
           width={1440}
           height={900}
           preload
-          sizes="(min-width: 1184px) 1104px, 100vw"
-          className="-mt-28 w-full rounded-xl border border-line md:-mt-40"
+          sizes="(min-width: 1312px) 1120px, 100vw"
+          className="border-4 border-saffron"
         />
         {project.image_caption && (
           <p className="mt-3 text-base text-muted">{project.image_caption}</p>
@@ -114,9 +109,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="min-w-0 max-w-[42rem] space-y-14">
             {project.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="text-2xl font-semibold leading-snug tracking-tight">
-                  {section.heading}
-                </h2>
+                <h2 className="text-3xl leading-[1.05] md:text-4xl">{section.heading}</h2>
                 {section.body.map((paragraph) => (
                   <p key={paragraph} className="mt-4 text-lg">
                     {paragraph}
@@ -129,13 +122,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 )}
                 {section.image && (
                   <figure className="mt-8">
-                    <Image
+                    <Screenshot
                       src={section.image.src}
                       alt={section.image.alt}
                       width={section.image.width}
                       height={section.image.height}
                       sizes="(min-width: 736px) 672px, 100vw"
-                      className={`w-full rounded-xl border border-line ${
+                      className={`border-4 border-line ${
                         section.image.height > section.image.width ? "max-w-xs" : ""
                       }`}
                     />
@@ -146,10 +139,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 )}
               </section>
             ))}
-            <section className="rounded-xl border border-line bg-surface p-6 sm:p-8">
-              <h2 className="text-2xl font-semibold tracking-tight">
-                Working on something like this?
-              </h2>
+            <section className="border-4 border-saffron bg-surface p-6 sm:p-8">
+              <h2 className="text-3xl leading-tight">Working on something like this?</h2>
               <p className="mt-3 text-lg">
                 Tell me about it at{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-link break-words">
@@ -166,10 +157,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </div>
 
-      <nav aria-label="Next project" className="border-t border-line bg-surface">
-        <Link href={`/work/${next.slug}`} className="group shell block py-14">
+      <nav aria-label="Next project" className={`ground-${groundOf(next.slug)}`}>
+        <Teeth above={groundOf(project.slug)} below={groundOf(next.slug)} />
+        <Link href={`/work/${next.slug}`} className="group shell block pb-16 pt-8">
           <span className="text-muted">Next project</span>
-          <span className="mt-1 block font-display text-3xl font-semibold tracking-tight group-hover:text-action md:text-4xl">
+          <span className="mt-1 block font-display text-5xl leading-none sm:text-6xl group-hover:text-action md:text-8xl">
             {next.title}
           </span>
         </Link>

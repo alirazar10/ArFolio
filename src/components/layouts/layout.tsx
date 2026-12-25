@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { BORDER, FRINGE, GUARD, HOOKS } from "@/utils/weave";
 import Footer from "./footer";
 import Navbar from "./navbar";
 
@@ -5,20 +7,31 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
+const TILES = {
+  "--border": BORDER,
+  "--guard": GUARD,
+  "--hooks": HOOKS,
+} as CSSProperties;
+
 export default function Layout({ children }: LayoutProps): React.ReactElement {
   return (
-    <>
+    <div style={TILES}>
       <a
         href="#main"
-        className="fixed left-4 top-3 z-50 -translate-y-20 rounded-lg bg-pyrite px-4 py-2 font-semibold text-[#131a3a] focus:translate-y-0"
+        className="fixed left-4 top-3 z-50 -translate-y-20 bg-saffron px-4 py-2 font-semibold text-night focus:translate-y-0"
       >
         Skip to content
       </a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="rug outline-none">
         {children}
       </main>
+      <div
+        aria-hidden
+        className="h-[56px] bg-night bg-size-[32px_56px] [background-repeat:round_no-repeat] [image-rendering:pixelated]"
+        style={{ backgroundImage: FRINGE }}
+      />
       <Footer />
-    </>
+    </div>
   );
 }

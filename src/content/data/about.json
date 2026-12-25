@@ -1,7 +1,8 @@
 {
-  "heading": "From ISP technician to lead engineer",
+  "heading": "From the carpet loom to lead engineer",
   "paragraphs": [
-    "I started as a school student, working as a technician for a small internet provider. That’s where my interest in computer science began.",
+    "I wove Afghan carpets for more than ten years. You follow a pattern, one knot at a time, until the whole picture is there. I still build software that way. I don’t have any of the carpets I made, so I wove this one in code.",
+    "My first job with computers came while I was still at school, as a technician for a small internet provider. That’s where my interest in computer science began.",
     "Since then I’ve worked for a university, startups and freelance clients, moving from web developer to leading engineering teams. Today that means financial planning at FundEvolve and AI-assisted learning at BAMAA, the company behind YAR.",
     "Much of my work beyond FundEvolve is for people in Afghanistan: students preparing for the Kankor exam, neighbours splitting an electricity bill, a jewellery maker selling from Kabul. It has to read well in Dari as well as English, and work on a phone.",
     "Away from the keyboard I’m usually outdoors or holding a hot cup of coffee."
@@ -27,6 +28,16 @@
       "name": "Pashto",
       "native": "پښتو",
       "level": "Intermediate"
+    }
+  ],
+  "weaves": [
+    {
+      "name": "Merinos",
+      "native": "مرینوس"
+    },
+    {
+      "name": "Chobrang",
+      "native": "چوبرنگ"
     }
   ]
 }

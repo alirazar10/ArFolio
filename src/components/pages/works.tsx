@@ -1,21 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CASE_STUDIES,
-  GITHUB_PROJECTS,
-  OTHER_PROJECTS,
-  type CaseStudy,
-} from "@/content";
+import { CASE_STUDIES, GITHUB_PROJECTS, OTHER_PROJECTS, type CaseStudy } from "@/content";
+import { groundOf } from "@/utils/weave";
+import WovenPanel from "../libs/wovenPanel";
 
 function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement {
   const { featured } = project;
   return (
     <article
-      className={`group relative ${
-        featured ? "grid items-center gap-8 md:col-span-2 lg:col-span-3 lg:grid-cols-[1.6fr_1fr] lg:gap-12" : ""
+      className={`ground-${groundOf(project.slug)} group relative flex flex-col ${
+        featured ? "lg:col-span-2" : ""
       }`}
     >
-      <div className="overflow-hidden rounded-xl border border-line">
+      {/* A 3:2 panel leaves a 16:10 opening in its frame, give or take a knot, so the
+          whole screenshot can fill it. */}
+      <WovenPanel slug={project.slug} className="aspect-[3/2]">
         <Image
           src={project.image}
           alt={project.image_alt}
@@ -23,16 +22,16 @@ function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement 
           height={900}
           sizes={
             featured
-              ? "(min-width: 992px) 660px, 100vw"
-              : "(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw"
+              ? "(min-width: 768px) 50vw, 100vw"
+              : "(min-width: 992px) 25vw, (min-width: 768px) 50vw, 100vw"
           }
-          className="w-full transition-transform duration-500 group-hover:scale-[1.02]"
+          className="size-full object-cover object-top in-data-framed:object-fill"
         />
-      </div>
-      <div className={featured ? "" : "mt-6"}>
+      </WovenPanel>
+      <div className="grow p-5 pb-8 sm:p-7">
         <h3
-          className={`flex flex-wrap items-baseline gap-x-3 font-semibold tracking-tight ${
-            featured ? "text-3xl lg:text-4xl" : "text-2xl"
+          className={`flex flex-wrap items-baseline gap-x-4 leading-none ${
+            featured ? "text-5xl lg:text-7xl" : "text-4xl"
           }`}
         >
           <Link
@@ -42,14 +41,14 @@ function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement 
             {project.title}
           </Link>
           {project.native_title && (
-            <span lang="fa-AF" dir="rtl" className="text-[0.75em] font-normal text-muted">
+            <span lang="fa-AF" dir="rtl" className="text-[0.7em] text-action">
               {project.native_title}
             </span>
           )}
         </h3>
-        <p className="mt-3">{project.description}</p>
+        <p className={`mt-4 max-w-[38rem] ${featured ? "text-lg" : ""}`}>{project.description}</p>
         <p className="mt-3 text-base text-muted">{project.technologies.join(", ")}</p>
-        <p className="mt-4 font-semibold text-action" aria-hidden>
+        <p className="text-link mt-4 inline-block font-semibold" aria-hidden>
           Read the case study
         </p>
       </div>
@@ -60,44 +59,53 @@ function CaseStudyCard({ project }: { project: CaseStudy }): React.ReactElement 
 export default function Works(): React.ReactElement {
   return (
     <>
-      <h2 className="section-title">Work</h2>
-      <div className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-        {CASE_STUDIES.map((project) => (
-          <CaseStudyCard key={project.slug} project={project} />
-        ))}
+      <div className="shell pb-10 pt-14 lg:pt-20">
+        <h2 className="section-title">Work</h2>
+        <p className="mt-5 max-w-xl text-xl text-ink">
+          Each project has its own weave, which parts to show the product.
+        </p>
+      </div>
+      <div className="px-[12px] md:px-[56px]">
+        <div className="grid gap-1.5 border-y-[6px] border-saffron bg-saffron md:grid-cols-2 lg:grid-cols-4">
+          {CASE_STUDIES.map((project) => (
+            <CaseStudyCard key={project.slug} project={project} />
+          ))}
+        </div>
       </div>
 
-      <h3 className="mt-24 text-2xl font-semibold tracking-tight">Smaller and earlier projects</h3>
-      <ul className="mt-6 border-t border-line">
-        {OTHER_PROJECTS.map((project) => (
-          <li
-            key={project.title}
-            className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[7rem_15rem_1fr]"
-          >
-            <span className="text-muted tabular-nums">{project.date}</span>
-            <span className="font-semibold">{project.title}</span>
-            <span>
-              {project.description}
-              {project.technologies.length > 0 && (
-                <span className="block text-base text-muted">
-                  {project.technologies.join(", ")}
-                </span>
-              )}
+      <div className="shell pb-20 pt-16 lg:pb-24">
+        <h3 className="text-3xl">Smaller and earlier projects</h3>
+        <ul className="mt-6 border-t border-line">
+          {OTHER_PROJECTS.map((project) => (
+            <li
+              key={project.title}
+              className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[7rem_15rem_1fr]"
+            >
+              <span className="text-muted tabular-nums">{project.date}</span>
+              <span className="font-semibold">{project.title}</span>
+              <span>
+                {project.description}
+                {project.technologies.length > 0 && (
+                  <span className="block text-base text-muted">
+                    {project.technologies.join(", ")}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6">
+          <span className="text-muted">Also on GitHub: </span>
+          {GITHUB_PROJECTS.map((project, index) => (
+            <span key={project.title}>
+              {index > 0 && ", "}
+              <a href={project.github_link ?? undefined} className="text-link">
+                {project.title}
+              </a>
             </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6">
-        <span className="text-muted">Also on GitHub: </span>
-        {GITHUB_PROJECTS.map((project, index) => (
-          <span key={project.title}>
-            {index > 0 && ", "}
-            <a href={project.github_link ?? undefined} className="text-link">
-              {project.title}
-            </a>
-          </span>
-        ))}
-      </p>
+          ))}
+        </p>
+      </div>
     </>
   );
 }

@@ -27,6 +27,8 @@ export interface AboutContent {
   location: string;
   education: string;
   languages: SpokenLanguage[];
+  /** Kinds of carpet, with their Dari names. */
+  weaves: { name: string; native: string }[];
 }
 
 export interface NavItem {

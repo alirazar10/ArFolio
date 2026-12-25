@@ -1,22 +1,81 @@
 @import "tailwindcss";
 
 /*
- * Palette: lapis lazuli. Deep blue stone, gold pyrite flecks, white calcite.
- * Semantic tokens switch with the visitor's system theme; `field`, `on-field`
- * and `pyrite` belong to the solid blue areas and stay the same in both.
+ * The site is one long rug. Every area lies on a `ground-*`: a dyed wool colour
+ * that sets the tokens below for everything inside it. The yarns themselves are
+ * in src/utils/weave.ts; keep the page colours here in step with them.
  */
-:root {
-  color-scheme: light dark;
-  --page: light-dark(#f1f3f8, #0d1230);
-  --surface: light-dark(#ffffff, #161d45);
-  --ink: light-dark(#131a3a, #eaedf8);
-  --muted: light-dark(#515b7d, #a9b3d4);
-  --line: light-dark(#d3d9e8, #2d3970);
-  --action: light-dark(#2340a4, #a3b6ff);
-  --share-1: light-dark(#2340a4, #8ea5ff);
-  --share-2: light-dark(#1a8585, #3fb8b4);
-  --share-3: light-dark(#c98a12, #eebb45);
-  --danger: light-dark(#a3243b, #ff9dab);
+:root,
+.ground-madder {
+  color-scheme: dark;
+  --page: #951426;
+  --surface: #6d0f1f;
+  --ink: #fdf3df;
+  --muted: #f3cdbd;
+  --line: #b8505a;
+  --action: #ffcb5a;
+  --field: #b87a78;
+}
+.ground-indigo {
+  --page: #1a2558;
+  --surface: #111a43;
+  --ink: #f8f0de;
+  --muted: #bfc7ea;
+  --line: #46549a;
+  --action: #ffcb5a;
+}
+.ground-green {
+  --page: #0f4a43;
+  --surface: #0a3833;
+  --ink: #f8f0de;
+  --muted: #b9dbd2;
+  --line: #35796d;
+  --action: #ffcb5a;
+}
+.ground-plum {
+  --page: #4b1244;
+  --surface: #370c32;
+  --ink: #fbefe2;
+  --muted: #e2bfd9;
+  --line: #85417c;
+  --action: #ffcb5a;
+}
+.ground-walnut {
+  --page: #4d2c1b;
+  --surface: #381f12;
+  --ink: #faf0df;
+  --muted: #e2c5a8;
+  --line: #86583c;
+  --action: #ffcb5a;
+}
+.ground-lapis {
+  --page: #11566b;
+  --surface: #0b4152;
+  --ink: #f8f0de;
+  --muted: #bfe0ea;
+  --line: #3f879c;
+  --action: #ffcb5a;
+}
+.ground-saffron {
+  color-scheme: light;
+  --page: #eba52f;
+  --surface: #f6bd58;
+  --ink: #2b0a12;
+  --muted: #572111;
+  --line: #b06c12;
+  --action: #760c1f;
+}
+.ground-madder,
+.ground-indigo,
+.ground-green,
+.ground-plum,
+.ground-walnut,
+.ground-lapis,
+.ground-saffron {
+  background-color: var(--page);
+  /* A faint row of knots, so plain areas still look like wool. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0l3 1.7V6L0 4.3z' fill='%23fff' fill-opacity='.05'/%3E%3Cpath d='M6 0L3 1.7V6l3-1.7z' fill='%23000' fill-opacity='.08'/%3E%3C/svg%3E");
+  color: var(--ink);
 }
 
 @theme inline {
@@ -26,19 +85,19 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-action: var(--action);
-  --color-share-1: var(--share-1);
-  --color-share-2: var(--share-2);
-  --color-share-3: var(--share-3);
-  --color-danger: var(--danger);
-  --color-field: #1c3188;
-  --color-field-deep: #15256b;
-  --color-field-line: #4259b5;
-  --color-field-input: #8a9ae0;
-  --color-on-field: #f4f6fd;
-  --color-on-field-muted: #c9d2f3;
-  --color-pyrite: #f2c14e;
+  --color-share-1: #ffcb5a;
+  --color-share-2: #f08d7c;
+  --color-share-3: #8cc4ee;
+  --color-field: var(--field);
+  --color-night: #16090f;
+  --color-saffron: #eba52f;
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-readex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lalezar), ui-sans-serif, system-ui, sans-serif;
+  /* Rugs have square corners. */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
   /* In rem like the other breakpoints, or Tailwind sorts it before them. */
   --breakpoint-lg: 62rem;
 }
@@ -49,7 +108,7 @@
     scroll-padding-top: 5rem;
   }
   body {
-    background: var(--page);
+    background: #16090f;
     color: var(--ink);
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -58,6 +117,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    /* Lalezar has one, already heavy, weight. */
+    font-weight: 400;
     text-wrap: balance;
   }
   p {
@@ -66,14 +127,6 @@
   :focus-visible {
     outline: 3px solid var(--action);
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-  .on-field :focus-visible {
-    outline-color: var(--color-pyrite);
-  }
-  /* The bill splitter is a light surface sitting on the blue field. */
-  .on-field .bg-surface :focus-visible {
-    outline-color: var(--action);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -134,19 +187,56 @@
 
 @utility shell {
   width: 100%;
-  max-width: 74rem;
+  max-width: 96rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.875rem;
   @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+    padding-inline: 6rem;
   }
 }
 
 @utility section-title {
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 1.8rem + 5vw, 6.5rem);
+  line-height: 0.95;
+}
+
+/*
+ * The woven border around the whole page. It is one frame, so its lines turn the
+ * corners as on a carpet, and `round` fits whole motifs along every side. The
+ * patterns are set inline by the layout.
+ */
+@utility rug {
+  position: relative;
+  padding-block: 12px;
+  @media (width >= 48rem) {
+    padding-block: 56px;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border: 12px solid transparent;
+    border-image: var(--guard) 4 / 12px round;
+    image-rendering: pixelated;
+    pointer-events: none;
+    @media (width >= 48rem) {
+      border-width: 56px;
+      border-image: var(--border) 14 / 56px round;
+    }
+  }
+}
+
+@utility guard-line {
+  height: 24px;
+  background: var(--hooks) 0 0 / 30px 24px round no-repeat;
+  image-rendering: pixelated;
+}
+
+@utility woven-frame {
+  border: 12px solid transparent;
+  border-image: var(--guard) 4 / 12px round;
+  image-rendering: pixelated;
 }
 
 @utility text-link {

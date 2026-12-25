@@ -9,7 +9,7 @@ type Status = "idle" | "submitting" | "succeeded" | "error";
 
 const FALLBACK_ERROR = `Your message wasn't sent. Check your connection and try again, or email ${CONTACT_EMAIL}.`;
 const FIELD =
-  "mt-1.5 block w-full rounded-lg border border-field-input bg-field-deep px-3.5 py-3 text-on-field";
+  "mt-1.5 block w-full rounded-lg border-2 border-field bg-surface px-3.5 py-3 text-ink";
 
 export default function Contact(): React.ReactElement {
   const [status, setStatus] = useState<Status>("idle");
@@ -54,13 +54,13 @@ export default function Contact(): React.ReactElement {
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
         <h2 className="section-title">Tell me what you&rsquo;re building</h2>
-        <p className="mt-5 max-w-md text-lg text-on-field-muted">
-          A proposal, a question or just a chat: write here or email me
-          directly. If you&rsquo;re nearby, the coffee is on me.
+        <p className="mt-5 max-w-md text-lg text-muted">
+          I&rsquo;m open to full-time roles and freelance projects. Write here
+          or email me directly. If you&rsquo;re nearby, the coffee is on me.
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
-          className="mt-7 inline-block break-all font-display text-xl font-medium text-pyrite underline decoration-1 underline-offset-8 hover:decoration-2"
+          className="mt-7 inline-block break-all text-xl font-semibold text-action underline decoration-1 underline-offset-8 hover:decoration-2"
         >
           {CONTACT_EMAIL}
         </a>
@@ -68,9 +68,9 @@ export default function Contact(): React.ReactElement {
       </div>
 
       {status === "succeeded" ? (
-        <div ref={confirmation} tabIndex={-1} className="self-start scroll-mt-28 rounded-xl border border-field-input p-8">
-          <h3 className="text-2xl font-semibold">Message sent</h3>
-          <p className="mt-3 text-on-field-muted">
+        <div ref={confirmation} tabIndex={-1} className="self-start scroll-mt-28 rounded-xl border-4 border-saffron p-8">
+          <h3 className="text-4xl">Message sent</h3>
+          <p className="mt-3 text-muted">
             Thank you. I&rsquo;ll reply to the email address you gave.
           </p>
           <button
@@ -108,13 +108,13 @@ export default function Contact(): React.ReactElement {
         <button
           type="submit"
           aria-disabled={status === "submitting"}
-          className="rounded-lg bg-pyrite px-6 py-3 font-semibold text-[#131a3a] transition-colors hover:bg-[#ffd772] aria-disabled:cursor-wait aria-disabled:opacity-60"
+          className="bg-saffron px-6 pb-2 pt-2.5 font-display text-xl text-night hover:bg-[#ffcb5a] aria-disabled:cursor-wait aria-disabled:opacity-60"
         >
           {status === "submitting" ? "Sending message…" : "Send message"}
         </button>
         <div aria-live="polite">
           {status === "error" && (
-            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 border-l-4 border-pyrite pl-4">{errorMessage}</p>
+            <p ref={errorBox} tabIndex={-1} className="scroll-mb-8 border-l-4 border-saffron pl-4">{errorMessage}</p>
           )}
         </div>
       </form>

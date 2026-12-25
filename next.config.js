@@ -3,6 +3,9 @@ const nextConfig = {
   // Disable X-Powered-By header for security
   poweredByHeader: false,
 
+  // Lets a phone on the same Wi-Fi run the dev server's scripts (dev only)
+  allowedDevOrigins: ["192.168.*.*"],
+
   // Enable compression
   compress: true,
 

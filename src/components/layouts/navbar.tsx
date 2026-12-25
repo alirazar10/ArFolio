@@ -43,9 +43,9 @@ export default function Navbar(): React.ReactElement {
   }, [open]);
 
   return (
-    <header className="on-field sticky top-0 z-40 bg-field text-on-field">
+    <header className="sticky top-0 z-40 bg-night text-[#fdf3df]">
       <nav aria-label="Main" className="shell flex h-16 flex-wrap items-center justify-between">
-        <Link href="/" onClick={() => setOpen(false)} className="font-display text-lg font-semibold">
+        <Link href="/" onClick={() => setOpen(false)} className="font-display text-2xl leading-none">
           {HERO.name}
         </Link>
         <button
@@ -62,7 +62,7 @@ export default function Navbar(): React.ReactElement {
           id="menu"
           className={`${
             open ? "flex" : "hidden"
-          } absolute inset-x-0 top-16 flex-col border-y border-field-line bg-field-deep px-5 pb-5 pt-2 shadow-2xl md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          } absolute inset-x-0 top-16 flex-col border-b-4 border-saffron bg-night px-[1.875rem] pb-5 pt-2 shadow-2xl md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
         >
           {MENU_ITEM.map(({ label, value }) => (
             <li key={value}>
@@ -70,7 +70,7 @@ export default function Navbar(): React.ReactElement {
                 href={`/#${value}`}
                 onClick={() => setOpen(false)}
                 aria-current={active === value ? "location" : undefined}
-                className="block py-3 text-on-field-muted underline-offset-8 hover:text-on-field aria-[current]:text-pyrite aria-[current]:underline max-md:text-xl"
+                className="block py-3 text-[#e6cfc4] underline-offset-8 hover:text-white aria-[current]:text-saffron aria-[current]:underline max-md:text-xl"
               >
                 {label}
               </Link>

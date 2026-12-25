@@ -19,6 +19,6 @@ export default async function OpenGraphImage({
   return socialImage(
     project?.title ?? HERO.headline,
     `${project?.role ?? HERO.title}, ${HERO.name}`,
-    project?.description
+    slug
   );
 }
