@@ -189,8 +189,8 @@
     "slug": "syncslabs",
     "featured": false,
     "native_title": null,
-    "image": "/work/syncslabs-inventory.webp",
-    "image_alt": "SyncSlabs inventory: marble slabs with photo, size, status, price, location and supplier",
+    "image": "/work/syncslabs-drawing.webp",
+    "image_alt": "SyncSlabs drawing editor: an L-shaped worktop and an island, with sink, cooktop, seam and sizes in millimetres",
     "website_link": "https://www.syncslabs.com/en",
     "github_link": null,
     "role": "Design and development",
@@ -199,7 +199,42 @@
         "heading": "Stone isn’t ordinary stock",
         "body": [
           "Ordinary stock software counts units. A stone business has slabs that are each a different size and pattern, get cut into pieces, and leave remainders worth selling."
-        ]
+        ],
+        "image": {
+          "src": "/work/syncslabs-inventory.webp",
+          "alt": "SyncSlabs inventory: marble slabs with photo, size, status, price, location and supplier",
+          "width": 1440,
+          "height": 900,
+          "caption": "The inventory, from a demo business"
+        }
+      },
+      {
+        "heading": "From tape measure to drawing",
+        "body": [
+          "Whoever measures the kitchen can draw the worktops on site, with a finger or a mouse. They can also type each length as it’s read off the tape. Sinks, cooktops, seams and splashbacks are placed to the millimetre, and a wall that isn’t square gets its true angle from one diagonal measurement.",
+          "The editor checks the drawing as it’s made. It warns when there’s too little stone around a sink, when pieces overlap, or when a part is longer than the slab. The same drawing then becomes a 3D view, a sheet for the customer to approve and a sheet for the workshop."
+        ],
+        "image": {
+          "src": "/work/syncslabs-drawing-3d.webp",
+          "alt": "The sample kitchen in 3D, with a sink, a cooktop and an island whose side drops to the floor",
+          "width": 1440,
+          "height": 900,
+          "caption": "The same kitchen in 3D, to turn around and check with the customer"
+        }
+      },
+      {
+        "heading": "Every part finds its slab",
+        "body": [
+          "Each part can be placed on a photo of the actual slab, so the workshop can follow the veins across a seam before anything is cut. The layout leaves room for the saw blade and the rough edges of the slab.",
+          "When everything fits, it exports as a DXF file for the cutting machine."
+        ],
+        "image": {
+          "src": "/work/syncslabs-slab-layout.webp",
+          "alt": "Slab layout: four numbered worktop parts placed on a photo of a marble slab",
+          "width": 1440,
+          "height": 900,
+          "caption": "Parts of the sample kitchen laid out on a marble slab"
+        }
       },
       {
         "heading": "One record per job",
@@ -211,7 +246,7 @@
       {
         "heading": "Made for the warehouse",
         "body": [
-          "Staff print barcode labels and scan them with a phone. For the workshop there are job drawings, with cut-outs and seams measured in millimetres, that export as DXF files for the cutting machine."
+          "Staff print barcode labels and scan them with a phone, so a slab’s record opens while they’re standing next to it."
         ],
         "image": {
           "src": "/work/syncslabs-phone.webp",
@@ -231,7 +266,7 @@
     ],
     "title": "SyncSlabs",
     "date": "2025 – present",
-    "description": "Inventory and production software for stone businesses. It follows each slab from delivery and reservation through cutting to handover.",
+    "description": "Inventory and production software for stone businesses. It follows each slab from delivery to handover, and turns a kitchen’s measurements into drawings the workshop can cut from.",
     "technologies": [
       "Next.js",
       "TypeScript",
@@ -239,7 +274,7 @@
       "PostgreSQL",
       "Stripe"
     ],
-    "image_caption": "The inventory, from a demo business"
+    "image_caption": "Drawing the worktops for a sample kitchen"
   },
   {
     "slug": "hesab-ketab",
