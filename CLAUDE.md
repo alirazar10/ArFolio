@@ -53,6 +53,6 @@ The site is one long Afghan rug: one woven border frames the page, each section 
 ## Gotchas
 
 - To test on a real phone, open `http://<this computer's 192.168.x.x address>:<port>`. `allowedDevOrigins` in `next.config.js` allows it; without that, the dev server refuses to send scripts and nothing animates.
-- typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`.
+- typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`. For the same reason, `overrides` in `package.json` lets `eslint-config-next` install beside TypeScript 7.
 - React Compiler is on; skip manual `useMemo`/`useCallback`.
 - `@/*` maps to `src/*`.
