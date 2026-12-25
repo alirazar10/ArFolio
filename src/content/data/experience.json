@@ -5,14 +5,14 @@
     "link": "https://fundevolve.com",
     "start_date": "Nov 2022",
     "end_date": "Present",
-    "location": "Ontario, Canada (remote)",
+    "location": "Ontario, Canada (remote, part-time)",
     "summary": "I lead full-stack development of the core product, a financial wellness platform for women in Canada.",
     "highlights": [
-      "Made the heaviest pages faster by reworking their calculations and how they share data.",
-      "Built workflows for budgeting, cash flow, net worth, investments and goals, and the tools financial advisors use to review a client’s position.",
-      "Connected bank, investment and payment data through Plaid, Questrade and Stripe.",
-      "Built the checks that hold AI-written letters to the figures our financial rules produced.",
-      "Mentor developers, review their work and help make architecture decisions."
+      "Mentor developers, review their work and help make architecture decisions.",
+      "Built the core financial workflows: budgeting, cash flow, net worth, investments and goals, plus the tools advisors use to review a client’s position.",
+      "Integrated bank, investment and payment data through Plaid, Questrade and Stripe.",
+      "Implemented the validation that keeps AI-written letters consistent with the figures our financial rules calculate.",
+      "Sped up data-heavy pages by optimising their calculations and data flow. The annual cash flow view loads about 75% faster, by my estimate."
     ],
     "skills": [
       "Next.js",
@@ -35,9 +35,9 @@
     "location": "Remote",
     "summary": "I co-founded BAMAA and lead engineering for YAR, an AI-assisted learning platform built around the Afghan curriculum.",
     "highlights": [
-      "Build the core web app: practice, exams, Kankor simulations and progress tracking.",
-      "Built the layer that connects the app to machine-learning services on FastAPI and AWS Lambda.",
-      "Built workflows that read a student’s handwritten solution, find the mistake and explain it."
+      "Lead development of the web app: practice, exams, Kankor simulations and progress tracking.",
+      "Build the integration layer between the app and its machine-learning services on FastAPI and AWS Lambda.",
+      "Develop AI workflows that read a student’s handwritten solution, find the mistake and explain it."
     ],
     "skills": [
       "Next.js",
@@ -54,9 +54,13 @@
     "link": "https://www.zorveen.com",
     "start_date": "2022",
     "end_date": "Present",
-    "location": "Remote, project by project",
-    "summary": "I work with this small software studio on client projects.",
-    "highlights": [],
+    "location": "Sydney, Australia (remote, project by project)",
+    "summary": "I’m on the core team of this software startup, a small group of senior engineers building web, mobile and AI products for clients around the world. Its founder and I had been working together for years before it had a name.",
+    "highlights": [
+      "Build across web, mobile and backend, from the first commit to production.",
+      "Worked on LeadHound, a sales platform for car dealerships, and EmmaFrazier Physio & Pilates, which offers physiotherapy-led classes on demand and live.",
+      "Also worked on FundEvolve and other client projects."
+    ],
     "skills": []
   },
   {

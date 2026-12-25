@@ -11,7 +11,8 @@ export interface HeroContent {
   name: string;
   title: string;
   headline: string;
-  description: string;
+  /** One entry per paragraph. */
+  intro: string[];
 }
 
 export interface SpokenLanguage {

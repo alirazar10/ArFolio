@@ -26,8 +26,12 @@ export default function HomePage(): React.ReactElement {
               <Words from={-TOTAL_WORDS} total />
             </span>
           </h1>
-          <div data-quiet className="relative max-w-[44rem]">
-            <p className="text-lg [text-wrap:balance] md:text-2xl md:leading-normal">{HERO.description}</p>
+          <div data-quiet className="relative max-w-[46rem]">
+            <div className="space-y-3 text-[1.0625rem] leading-[1.5] md:text-[1.375rem] md:leading-normal">
+              {HERO.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 md:mt-6">
               <a
                 href="#work"

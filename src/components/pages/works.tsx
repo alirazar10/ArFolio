@@ -62,7 +62,7 @@ export default function Works(): React.ReactElement {
       <div className="shell pb-10 pt-14 lg:pt-20">
         <h2 className="section-title">Work</h2>
         <p className="mt-5 max-w-xl text-xl text-ink">
-          Each project has its own weave, which parts to show the product.
+          Every project has its own pattern. Open one to see what I built and why.
         </p>
       </div>
       <div className="px-[12px] md:px-[56px]">

@@ -55,8 +55,8 @@ export default function Contact(): React.ReactElement {
       <div>
         <h2 className="section-title">Tell me what you&rsquo;re building</h2>
         <p className="mt-5 max-w-md text-lg text-muted">
-          I&rsquo;m open to full-time roles and freelance projects. Write here
-          or email me directly. If you&rsquo;re nearby, the coffee is on me.
+          I&rsquo;m open to full-time roles and freelance projects. Use the
+          form or email me directly. If you&rsquo;re nearby, the coffee is on me.
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
