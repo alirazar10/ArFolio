@@ -101,6 +101,19 @@ export class Grid {
     }
   }
 
+  /** Fills the outline through `points`, given as knots from a centre. */
+  polygon(cx: number, cy: number, points: [number, number][], yarn: Yarn) {
+    const r = Math.ceil(Math.max(...points.flat().map(Math.abs)));
+    this.shape(cx, cy, r, yarn, (dx, dy) => {
+      let inside = false;
+      points.forEach(([x1, y1], i) => {
+        const [x0, y0] = points[(i || points.length) - 1];
+        if (y0 > dy !== y1 > dy && dx < ((x1 - x0) * (dy - y0)) / (y1 - y0) + x0) inside = !inside;
+      });
+      return inside;
+    });
+  }
+
   flower(cx: number, cy: number, petal: Yarn, heart: Yarn) {
     for (const [dx, dy] of [
       [0, -2],
@@ -314,13 +327,93 @@ const stars: Motif = (g, cx, cy) => {
   }
 };
 
+/** The hooked knife (changak): red handle, steel blade and a hook at its tip. */
+const knife: Motif = (g, cx, cy) => {
+  // Handle.
+  g.polygon(cx, cy, [[3, -5], [27, -21], [32, -21], [33, -18], [30, -14], [6, 0]], "rose");
+  g.polygon(cx, cy, [[4, -3], [30, -20], [32, -18], [30, -14], [6, 0]], "madder");
+  g.line(cx + 8, cy - 7, cx + 27, cy - 19, "wool");
+  g.polygon(cx, cy, [[1, -4], [4, -6], [8, 0], [6, 2]], "saffron");
+  // Blade, light along its back and dark towards the edge.
+  g.polygon(cx, cy, [[1, -4], [6, 2], [5, 8], [1, 11], [-17, 18], [-25, 17], [-24, 14]], "sky");
+  g.polygon(cx, cy, [[1, -4], [4, -1], [-20, 15], [-25, 16], [-24, 14]], "wool");
+  // Hook.
+  g.line(cx - 24, cy + 15, cx - 31, cy + 18, "wool");
+  g.line(cx - 24, cy + 16, cx - 31, cy + 19, "sky");
+  g.line(cx - 32, cy + 19, cx - 33, cy + 22, "wool");
+  g.line(cx - 32, cy + 23, cx - 30, cy + 23, "wool");
+};
+
+/** The knife with yarn on its hook, and the ball it comes from. */
+const hook: Motif = (g, cx, cy) => {
+  g.disc(cx + 20, cy + 15, 10, "saffron");
+  for (const i of [-6, -2, 2, 6])
+    g.line(cx + 12 + Math.abs(i) / 3, cy + 15 + i, cx + 25 - Math.abs(i) / 3, cy + 11 + i, "camel");
+  for (const i of [-4, 0, 4]) g.line(cx + 18 + i, cy + 22, cx + 22 + i, cy + 17, "wool");
+  for (let x = -30; x <= 14; x++) {
+    g.rect(cx + x, cy + 24 + Math.round(Math.sin((x + 30) / 6) * 1.6), 1, 2, "saffron");
+  }
+  knife(g, cx, cy - 2);
+  // The yarn, caught on the hook.
+  g.line(cx - 31, cy + 19, cx - 31, cy + 24, "saffron");
+  g.line(cx - 30, cy + 19, cx - 30, cy + 25, "saffron");
+};
+
+/** The comb (shana), beating down the last row of knots. */
+const comb: Motif = (g, cx, cy) => {
+  // Finished rows, and the warp the next ones will be tied on.
+  for (let x = -32; x <= 32; x += 4) g.rect(cx + x, cy - 24, 1, 44, "camel");
+  const rows: Yarn[][] = [
+    ["saffron", "madder", "madder", "wool"],
+    ["madder", "wool", "teal", "wool"],
+    ["madder", "saffron", "madder", "madder"],
+  ];
+  rows.forEach((row, j) => {
+    for (let i = 0; i < 34; i++) g.rect(cx - 34 + i * 2, cy + 19 + j * 3, 2, 3, row[i % 4]);
+  });
+  // Handle, flared at the end and narrow where the hand holds it.
+  g.polygon(cx, cy, [[-5, -24], [5, -24], [6, -21], [3, -13], [4, -7], [-4, -7], [-3, -13], [-6, -21]], "sky");
+  g.rect(cx - 2, cy - 22, 2, 15, "wool");
+  // Head and teeth.
+  g.polygon(cx, cy, [[-4, -8], [4, -8], [19, -1], [19, 5], [-19, 5], [-19, -1]], "sky");
+  g.polygon(cx, cy, [[-4, -7], [0, -7], [-9, 0], [-17, 0]], "wool");
+  g.rect(cx - 18, cy + 4, 37, 1, "night");
+  for (let x = -18; x <= 18; x += 4) {
+    g.rect(cx + x - 1, cy + 5, 3, 10, "sky");
+    g.rect(cx + x - 1, cy + 5, 1, 10, "wool");
+    g.rect(cx + x, cy + 15, 1, 4, "sky");
+  }
+};
+
+/** A thread cut in two, for a page that isn't there. */
+const cutThread: Motif = (g, cx, cy) => {
+  const strand = (from: number, to: number, y: (x: number) => number) => {
+    for (let x = from; x <= to; x++) {
+      const at = cy + Math.round(y(x));
+      g.rect(cx + x, at, 1, 3, "saffron");
+      if (x % 3 === 0) g.set(cx + x, at + 1, "camel");
+    }
+  };
+  strand(-36, -14, (x) => -14 + Math.sin(x / 5) * 1.5);
+  strand(12, 36, (x) => 15 + Math.sin(x / 5) * 1.5);
+  // Frayed ends.
+  for (const dy of [-3, 0, 3]) {
+    g.line(cx - 14, cy - 13, cx - 9, cy - 13 + dy, "saffron");
+    g.line(cx + 12, cy + 15, cx + 7, cy + 15 + dy, "saffron");
+  }
+  knife(g, cx, cy);
+};
+
 const medallion: Motif = (g, cx, cy) => {
   (["saffron", "madder", "wool", "indigo", "rose", "saffron"] as Yarn[]).forEach((yarn, i) =>
     g.star(cx, cy, 25 - i * 4, yarn)
   );
 };
 
-/** Patterns by case study slug. A project without one gets a plain medallion. */
+/**
+ * Patterns by case study slug, then the weaving tools and the missing page. A
+ * project without one gets a plain medallion.
+ */
 const PATTERNS: Record<string, { ground: Ground; motif: Motif }> = {
   fundevolve: { ground: "plum", motif: chart },
   yar: { ground: "indigo", motif: book },
@@ -328,6 +421,9 @@ const PATTERNS: Record<string, { ground: Ground; motif: Motif }> = {
   "hesab-ketab": { ground: "green", motif: building },
   "setaragan-zirak": { ground: "lapis", motif: stars },
   saraya: { ground: "madder", motif: necklace },
+  changak: { ground: "green", motif: hook },
+  shana: { ground: "plum", motif: comb },
+  "not-found": { ground: "indigo", motif: cutThread },
 };
 
 export const groundOf = (slug: string): Ground => PATTERNS[slug]?.ground ?? "madder";
@@ -578,4 +674,8 @@ export const GUARD = svgUrl(toKnots(guardBorder()));
 export const GOLD = svgUrl(toKnots(new Grid(6, 6, "saffron")));
 export const CORD = svgUrl(toKnots(cordTile()));
 export const THREAD = svgUrl(threadTile());
+/** Only the shading of the knots, to lay over any colour. */
+export const KNOTS = svgUrl(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${KNOT * 4}" height="${KNOT * 4}" viewBox="0 0 4 4">${STRANDS}<path fill="url(#k)" d="M0 0h4v4H0z"/></svg>`
+);
 export const HOOKS = svgUrl(toKnots(hookTile()));

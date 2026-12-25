@@ -18,7 +18,7 @@ npm run typecheck  # TypeScript 7
 
 There is no test suite.
 
-Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`, `RESEND_API_KEY`, `NEXT_PUBLIC_HOTJAR_ID`. Anything prefixed `NEXT_PUBLIC_` can reach the browser, so never use that prefix for a secret.
+Environment variables are listed in `.env.example`: `NEXT_PUBLIC_GOOGLE_ANALYTICS`, `NEXT_PUBLIC_CLOUDINARY_NAME`, `RESEND_API_KEY`, `NEXT_PUBLIC_HOTJAR_ID`. Anything prefixed `NEXT_PUBLIC_` can reach the browser, so never use that prefix for a secret.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEX
 
 **Replacing an image.** Give the new file a new name. `next/image` caches by URL, so reusing a name can keep serving the old picture.
 
-**Metadata.** `src/app/layout.tsx` sets defaults, `socialMediaMetaTags.tsx` adds JSON-LD, and the `opengraph-image.tsx` files draw share images through `src/components/libs/socialImage.tsx`. All read from `src/content`.
+**Metadata.** `src/app/layout.tsx` sets defaults, `socialMediaMetaTags.tsx` adds JSON-LD, and the `opengraph-image.tsx` files draw share images through `src/components/libs/socialImage.tsx`. All read from `src/content`. The site’s address is `url` in `meta.json`, and the sitemap, `robots.txt` and canonical links use it on every deployment. `next.config.js` keeps dev.imali.dev out of search results.
 
 **Contact form.** `src/app/api/contact/route.ts` validates, drops honeypot submissions (`website` field) and sends through Resend. A valid POST sends a real email, so mock it when testing.
 
@@ -41,10 +41,10 @@ Environment variables are listed in `.env.example`: `NEXT_PUBLIC_BASE_URL`, `NEX
 The site is one long Afghan rug: one woven border frames the page, each section lies on its own dyed colour, and the page ends in a fringe.
 
 - **Patterns** are plain data in `src/utils/weave.ts`. The server turns them into SVG tiles (borders, section edges, share images) and `src/utils/loom.ts` knots them on a canvas, where they weave in and brush under the pointer. Homepage panels then part to show the product, keeping the rug’s border as a frame.
-- **Adding a case study:** give its slug a `ground` and a `motif` in `PATTERNS` (`weave.ts`). Without one it gets a plain medallion on madder. Motifs are drawn around a centre and should stay within about 72 by 58 knots.
+- **Adding a case study:** give its slug a `ground` and a `motif` in `PATTERNS` (`weave.ts`). Without one it gets a plain medallion on madder. The weaving tools in About and the picture on the missing page are drawn there too. Motifs are drawn around a centre and should stay within about 72 by 58 knots.
 - **Grounds.** `ground-*` classes in `globals.css` set `page`, `surface`, `ink`, `muted`, `line` and `action` for everything inside them. There is no separate dark theme. Keep these colours in step with `YARN` in `weave.ts`.
 - **Hero.** The `h1` is real text; `wovenHeadline.tsx` reads where the browser placed each `data-word` and knots it over the top. Words marked `data-total` get the double rule bookkeepers put under a total. Text marked `data-quiet` lies straight on the carpet: motifs avoid it and the wool thins out around it. Don't put it in a box.
-- **Borders** must look knotted, never flat: draw them with `toKnots` (`weave.ts`). For a rule inside a section, use `thread` or `threaded` (`globals.css`), never a plain `border-t`; only form fields keep plain outlines. They must also turn their corners in one piece, as on a real carpet. `borderFrame` (`weave.ts`) draws a border as a single image for CSS `border-image`, and `round` keeps every motif whole.
+- **Borders** must look knotted, never flat: draw them with `toKnots` (`weave.ts`). For a rule inside a section, use `thread` or `threaded` (`globals.css`), never a plain `border-t`; only form fields keep plain outlines. `knotted` lays knots over any colour, as on the bill splitter’s bar. They must also turn their corners in one piece, as on a real carpet. `borderFrame` (`weave.ts`) draws a border as a single image for CSS `border-image`, and `round` keeps every motif whole.
 - **Fringe.** The risha at the foot of the page (`src/utils/fringe.ts`) is loose thread, not pile, so it is drawn with smooth lines instead of knots.
 - **Fonts.** Lalezar (`font-display`) covers Latin and Arabic script and has one weight, so don't add `font-semibold` to it. Mark Dari and Pashto text with `lang`.
 - With reduced motion, everything appears already woven and nothing animates.
@@ -54,5 +54,6 @@ The site is one long Afghan rug: one woven border frames the page, each section 
 
 - To test on a real phone, open `http://<this computer's 192.168.x.x address>:<port>`. `allowedDevOrigins` in `next.config.js` allows it; without that, the dev server refuses to send scripts and nothing animates.
 - typescript-eslint doesn't support TypeScript 7 yet, so `eslint.config.mjs` redirects `typescript` to the `typescript-6` package inside ESLint only. Don't alias `typescript` itself: `next build` fails. Both packages provide a `tsc` binary, so use `npm run typecheck`, not `npx tsc`. For the same reason, `overrides` in `package.json` lets `eslint-config-next` install beside TypeScript 7.
+- `tsconfig.typecheck.json` leaves `.next` out, because the route types from `next dev` and `next build` clash when read together. `next build` still checks them.
 - React Compiler is on; skip manual `useMemo`/`useCallback`.
 - `@/*` maps to `src/*`.

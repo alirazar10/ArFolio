@@ -39,5 +39,19 @@
       "name": "Chobrang",
       "native": "چوبرنگ"
     }
+  ],
+  "tools": [
+    {
+      "pattern": "changak",
+      "name": "Changak",
+      "native": "چنگک",
+      "use": "A knife with a hook. The hook pulls the yarn through and the blade cuts it."
+    },
+    {
+      "pattern": "shana",
+      "name": "Shana",
+      "native": "شانه",
+      "use": "A heavy comb. It beats each row of knots down tight."
+    }
   ]
 }

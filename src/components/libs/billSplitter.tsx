@@ -34,7 +34,7 @@ export default function BillSplitter(): React.ReactElement {
         Drag to change what each household used.
       </p>
 
-      <div className="mt-5 flex h-9 gap-1 overflow-hidden rounded-md bg-line" aria-hidden>
+      <div className="knotted mt-5 flex h-9 gap-1.5 bg-line" aria-hidden>
         {shares.map((share, index) => (
           <div
             key={index}

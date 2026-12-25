@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json"
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.22.0",
