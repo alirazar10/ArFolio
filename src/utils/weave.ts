@@ -513,24 +513,26 @@ function hookTile(): Grid {
   return g;
 }
 
-/** Stepped kilim teeth: the ground above bites into the one below. */
+/**
+ * The interlocking edge between two grounds: teeth of the one above reach into
+ * the one below, and each side carries a small diamond. The repeat starts on a
+ * slope, so both diamonds stay whole wherever the edge begins and ends.
+ */
 export function teeth(above: Ground, below: Ground): string {
   const g = new Grid(20, 12, below);
-  for (let y = 0; y < 10; y++) {
-    const step = Math.floor(y / 2);
-    g.rect(step * 2, y, 20 - step * 4, 1, above);
-  }
-  for (let y = 0; y < 5; y++) {
-    const step = Math.floor(y / 2);
-    g.rect(
-      6 + step * 2,
-      y,
-      8 - step * 4,
-      1,
-      above === "saffron" || below === "saffron" ? "madderDeep" : "saffron"
-    );
-  }
-  return svgUrl(toSvg(g));
+  const row = (cx: number, half: number, y: number, yarn: Yarn) => {
+    for (let x = cx - half; x < cx + half; x++) g.set((x + 20) % 20, y, yarn);
+  };
+  const diamond = (cx: number, top: number, yarn: Yarn, heart: Yarn) => {
+    [1, 2, 3, 2, 1].forEach((half, i) => row(cx, half, top + i, yarn));
+    row(cx, 1, top + 2, heart);
+  };
+  for (let y = 0; y < 10; y++) row(5, 10 - Math.floor(y / 2) * 2, y, above);
+  diamond(5, 1, above === "saffron" ? "madder" : "saffron", DEEP[above]);
+  diamond(15, 6, below === "saffron" ? "madder" : "wool", DEEP[below]);
+  // Behind the joins, so rounding between repeats never shows as a hairline.
+  const behind = `linear-gradient(${YARN[above]} 50%, ${YARN[below]} 50%)`;
+  return `${svgUrl(toSvg(g))}, ${behind}`;
 }
 
 /** Warp threads knotted into tassels where the rug ends. */

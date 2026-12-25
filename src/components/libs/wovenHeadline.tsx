@@ -7,6 +7,9 @@ import { GUL, Grid, type Yarn, gul } from "@/utils/weave";
 /** How far down a word's box the rule goes: just below the baseline. */
 const RULE_AT = 0.94;
 
+/** Rows at the foot of the field that ease into the plain wool of the next edge. */
+const HEM = 12;
+
 /** Copies the headline's words onto the grid, where the browser placed them. */
 function knotWords(grid: Grid, box: DOMRect, knot: number, words: NodeListOf<HTMLElement>) {
   const sheet = document.createElement("canvas");
@@ -85,6 +88,7 @@ function heroRug(section: HTMLElement, knot: number): Grid {
     x - rx >= edge &&
     x + rx <= grid.width - edge &&
     y - ry >= 1 &&
+    y + ry <= grid.height - HEM &&
     taken.every((rect) => {
       const px = box.left + x * knot;
       const py = box.top + y * knot;
@@ -127,15 +131,18 @@ function heroRug(section: HTMLElement, knot: number): Grid {
   return grid;
 }
 
-/** Thins the pile around `data-quiet` text, so nothing competes with reading it. */
+/** Thins the pile at the hem, and around `data-quiet` text so it reads easily. */
 function quieten(section: HTMLElement, grid: Grid, knot: number): Float32Array {
   const box = section.getBoundingClientRect();
   const rects = [...section.querySelectorAll("[data-quiet]")].map((item) =>
     item.getBoundingClientRect()
   );
-  return Float32Array.from(grid.cells, (_, at) => {
+  return Float32Array.from(grid.cells, (yarn, at) => {
+    // Only the plain field thins; letters, their rule and the motifs stay whole.
+    if (yarn !== "madder") return 1;
+    const row = Math.floor(at / grid.width);
     const x = box.left + ((at % grid.width) + 0.5) * knot;
-    const y = box.top + (Math.floor(at / grid.width) + 0.5) * knot;
+    const y = box.top + (row + 0.5) * knot;
     const away = Math.min(
       ...rects.map((rect) =>
         Math.hypot(
@@ -144,7 +151,7 @@ function quieten(section: HTMLElement, grid: Grid, knot: number): Float32Array {
         )
       )
     );
-    return Math.min(1, 0.2 + away / (knot * 12));
+    return Math.min(1, 0.2 + away / (knot * 12), (grid.height - row - 1) / HEM);
   });
 }
 
