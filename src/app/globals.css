@@ -6,10 +6,10 @@
  * in src/utils/weave.ts; keep the page colours here in step with them.
  */
 :root {
-  --cord-width: 9px;
+  --cord-width: 6px;
   --cord-repeat: 12px;
   @media (width >= 48rem) {
-    --cord-width: 15px;
+    --cord-width: 10px;
     --cord-repeat: 20px;
   }
   /* Faint knots, so plain areas still look like wool. */
@@ -237,7 +237,7 @@
 }
 
 /*
- * A striped cord, three knots wide. `cord` is a line of it; `corded` puts one
+ * A striped cord, two knots wide. `cord` is a line of it; `corded` puts one
  * above and to the right of a card, in a grid whose gap is `--cord-width`.
  */
 @utility cord {

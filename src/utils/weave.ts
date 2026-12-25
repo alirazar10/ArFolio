@@ -383,15 +383,14 @@ export function projectRug(slug: string, width: number, height: number): Grid {
 }
 
 /** The grid as an SVG image, with neighbouring knots of one colour merged. */
-export function toSvg(grid: Grid, skip?: Yarn): string {
+export function toSvg(grid: Grid): string {
   const paths = new Map<Yarn, string>();
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width;) {
       const yarn = grid.get(x, y);
       let end = x + 1;
       while (end < grid.width && grid.get(end, y) === yarn) end++;
-      if (yarn !== skip)
-        paths.set(yarn, `${paths.get(yarn) ?? ""}M${x} ${y}h${end - x}v1h${x - end}z`);
+      paths.set(yarn, `${paths.get(yarn) ?? ""}M${x} ${y}h${end - x}v1h${x - end}z`);
       x = end;
     }
   }
@@ -557,22 +556,9 @@ function cordTile(): Grid {
   return g;
 }
 
-/** Warp threads knotted into tassels where the rug ends. */
-function fringeTile(): Grid {
-  const g = new Grid(8, 14, "night");
-  g.rect(0, 0, 8, 1, "wool");
-  g.rect(2, 1, 4, 2, "wool");
-  g.rect(3, 3, 2, 2, "camel");
-  g.rect(2, 5, 1, 8, "wool");
-  g.rect(4, 5, 1, 9, "wool");
-  g.rect(5, 5, 1, 7, "wool");
-  return g;
-}
-
 export const BORDER = svgUrl(toKnots(mainBorder()));
 export const GUARD = svgUrl(toKnots(guardBorder()));
 /** Plain gold knots, for framing pictures. */
 export const GOLD = svgUrl(toKnots(new Grid(6, 6, "saffron")));
 export const CORD = svgUrl(toKnots(cordTile()));
 export const HOOKS = svgUrl(toKnots(hookTile()));
-export const FRINGE = svgUrl(toSvg(fringeTile(), "night"));
